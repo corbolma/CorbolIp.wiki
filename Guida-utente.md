@@ -4,17 +4,17 @@
 Il widget resta **incollato al desktop**: sta sotto le finestre aperte, rimane visibile quando premi **Win+D** e non compare in Alt+Tab.
 
 - **Spostarlo:** trascinalo col mouse; la posizione viene ricordata.
-- **Copiare un valore:** clic su IP, IP pubblico, gateway o DNS → compare *"copiato ✓"*.
+- **Copiare un valore:** clic sul nome macchina, IP, IP pubblico, gateway o DNS → compare *"copiato ✓"*.
 - **Menu:** tasto destro sul widget.
 
 ### Le righe
 | Riga | Contenuto |
 |---|---|
-| Titolo | nome macchina (e dominio, se presente) |
+| Titolo | nome macchina (clic per copiarlo) e dominio, se presente |
 | **PUB** | IP pubblico, aggiornato ogni 5 minuti e quando cambia la rete |
 | **PING** | latenza verso il router (**GW**) e Internet (**NET**); solo se il ping è attivo |
 | **VPN** | IP e nome della VPN, solo se una VPN è attiva |
-| **RETE** | velocità di download ↓ e upload ↑, con grafico degli ultimi 60 secondi |
+| **RETE** (in inglese **SPEED**) | velocità di download ↓ e upload ↑, con grafico degli ultimi 60 secondi |
 | Schede | per ogni scheda: nome (e per il Wi-Fi: rete e segnale), **IP**, **GW**, **DNS** |
 
 Colori del ping: **verde** sotto 60 ms, **giallo** fino a 150 ms, **rosso** oltre o in timeout.
@@ -38,6 +38,7 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | Schede di rete | scegli quali schede mostrare; *Nascondi schede virtuali* (Hyper-V, WSL, VMware, VirtualBox, Docker, Bluetooth) è attivo di default |
 | Aspetto | tema automatico/scuro/chiaro, opacità, modalità compatta |
 | Ping | disattivato (default) oppure ogni 2, 5, 10, 30, 60 secondi |
+| Lingua / Language | automatica (come Windows), italiano, inglese o altre lingue disponibili: vedi [[Lingue e traduzioni|Lingue-e-traduzioni]] |
 | Sempre in primo piano | il widget resta sopra a tutte le finestre |
 | Avvia con Windows | avvio automatico all'accesso |
 | Esci | chiude AppIP |

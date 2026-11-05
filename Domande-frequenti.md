@@ -4,7 +4,7 @@
 È SmartScreen: compare perché l'installer **non è firmato digitalmente** (un certificato di firma ha un costo). Clicca **Ulteriori informazioni → Esegui comunque**.
 Puoi verificare che il file sia quello originale confrontando l'hash SHA-256 riportato nelle note della [release](https://github.com/corbolma/AppIP/releases):
 ```powershell
-Get-FileHash .\AppIP-Setup-1.0.1.exe -Algorithm SHA256
+Get-FileHash .\AppIP-Setup-X.Y.Z.exe -Algorithm SHA256
 ```
 
 ### Il widget è sparito
@@ -28,6 +28,9 @@ Da Windows 11 24H2 il nome della rete Wi-Fi è considerato un dato di posizione.
 
 ### Vedo schede di rete che non mi interessano
 Tasto destro → **Schede di rete** e togli la spunta. Le schede virtuali sono già nascoste di default.
+
+### AppIP è in inglese (o in italiano) ma voglio l'altra lingua
+Di default segue la lingua di Windows. Tasto destro → **Lingua / Language** e scegli quella che preferisci. Vuoi un'altra lingua? Vedi [[Lingue e traduzioni|Lingue-e-traduzioni]].
 
 ### AppIP invia dati da qualche parte?
 No. Le uniche connessioni sono la lettura dell'IP pubblico e, se attivato, il ping verso `1.1.1.1` / `8.8.8.8` e il router. Nessuna telemetria.

@@ -8,6 +8,9 @@ Non serve Visual Studio né l'SDK .NET: si usa il compilatore C# di .NET Framewo
 | `AppIP.cs` | l'app (widget, tray, raccolta dati, Jump List) |
 | `Setup.cs` | l'installer, che contiene `AppIP.exe` come risorsa |
 | `Version.cs` | versione condivisa da app e installer |
+| `Lang.cs` | lingua dell'interfaccia (`L.T`, `L.F`), condiviso da app e installer |
+| `lang\*.txt` | traduzioni in altre lingue, incorporate automaticamente dalla build; vedi [[Lingue e traduzioni|Lingue-e-traduzioni]] |
+| `lang-check.ps1` | rigenera `lang\_template.txt` e controlla le traduzioni |
 | `make-icon.ps1` | genera `appip.ico` e `icon-preview.png` |
 | `build.bat` | compila `AppIP.exe` |
 | `build-installer.bat` | compila app + installer in `dist\AppIP-Setup-X.Y.Z.exe` |
@@ -19,6 +22,8 @@ build.bat
 build-installer.bat
 ```
 Chiudi AppIP prima di compilare (`AppIP.exe /exit`), altrimenti l'exe è bloccato.
+
+Ogni testo visibile va scritto con `L.T("italiano", "english")` (o `L.F(...)` con segnaposto `{0}`); dopo aver aggiunto o cambiato testi, lancia `lang-check.ps1`.
 
 ## Nuova versione
 ```bat
@@ -41,4 +46,4 @@ gh release create v1.0.2 dist\AppIP-Setup-1.0.2.exe --title "AppIP 1.0.2" --note
 | *(nessuno)* / `/front` | avvia, o porta in primo piano il widget se già aperta |
 | `/topmost` | attiva/disattiva *Sempre in primo piano* |
 | `/exit` | chiude l'istanza aperta |
-| `/demo [light] [vpn] [compact]` | finestra con dati fittizi per gli screenshot; non legge né salva impostazioni e non disturba l'istanza normale |
+| `/demo [light] [vpn] [compact] [en] [lang=xx]` | finestra con dati fittizi per gli screenshot, nella lingua indicata (predefinito italiano); non legge né salva impostazioni e non disturba l'istanza normale |

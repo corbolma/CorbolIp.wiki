@@ -23,6 +23,9 @@ In modalità silenziosa:
 | App installate | `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\AppIP` |
 | Impostazioni | `%APPDATA%\AppIP\settings.txt` |
 
+## Lingua
+AppIP e l'installer seguono la lingua di Windows (italiano, inglese o un'altra lingua inclusa; altrimenti inglese). Per imporre una lingua scrivi `lang=it` o `lang=en` in `%APPDATA%\AppIP\settings.txt` prima dell'installazione: la usano sia l'installer sia l'app. Vedi [[Lingue e traduzioni|Lingue-e-traduzioni]].
+
 ## Rilevare la versione installata
 ```powershell
 (Get-Item "$env:LOCALAPPDATA\Programs\AppIP\AppIP.exe").VersionInfo.FileVersion

@@ -10,6 +10,8 @@
 - VPN attiva
 - ping verso router e Internet (opzionale)
 
+Interfaccia in **italiano e inglese**; altre lingue si aggiungono con un file di testo.
+
 **[⬇ Scarica l'ultima versione](https://github.com/corbolma/AppIP/releases/latest)**
 
 ## Pagine
@@ -17,6 +19,7 @@
 - [[Guida utente|Guida-utente]]: tutte le funzioni del widget e del menu
 - [[Domande frequenti|Domande-frequenti]]: SmartScreen, barra delle applicazioni, IP pubblico non disponibile...
 - [[Distribuzione aziendale|Distribuzione-aziendale]]: installazione silenziosa e note per l'IT
+- [[Lingue e traduzioni|Lingue-e-traduzioni]]: cambiare lingua e aggiungere una traduzione
 - [[Compilare e rilasciare|Compilare-e-rilasciare]]: per chi vuole modificare il codice
 
 Hai trovato un problema o hai un'idea? [Apri una segnalazione](https://github.com/corbolma/AppIP/issues).
