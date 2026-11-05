@@ -3,12 +3,13 @@
 **AppIP** è un piccolo widget per il desktop di Windows 10/11, in stile *conky*, con un'icona nella barra vicino all'orologio. Mostra a colpo d'occhio:
 
 - nome macchina e dominio
-- IP, gateway e DNS di ogni scheda di rete
-- IP pubblico
+- IP, gateway, DNS e MAC di ogni scheda di rete, con DHCP/statico e scadenza del lease
+- IP pubblico (e IPv6, se lo attivi)
 - velocità di rete (download/upload) con grafico
-- Wi-Fi: nome della rete e segnale
+- Wi-Fi: nome della rete, segnale, banda, canale, standard e velocità
 - VPN attiva
 - ping verso router e Internet (opzionale)
+- controllo degli aggiornamenti da GitHub (opzionale)
 
 Interfaccia in **italiano e inglese**; altre lingue si aggiungono con un file di testo.
 

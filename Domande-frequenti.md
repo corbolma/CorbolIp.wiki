@@ -23,6 +23,15 @@ AppIP lo chiede a `api.ipify.org`, `icanhazip.com` o `checkip.amazonaws.com`. Se
 ### Il Wi-Fi mostra "nome nascosto (attiva Posizione)"
 Da Windows 11 24H2 il nome della rete Wi-Fi è considerato un dato di posizione. Attiva *Impostazioni → Privacy e sicurezza → Posizione* e consenti l'accesso alle app desktop.
 
+### Come aggiorno AppIP?
+Tasto destro → **Aggiornamenti → Controlla ora**. Se c'è una versione nuova, AppIP scarica l'installer dalla pagina [Releases](https://github.com/corbolma/AppIP/releases), controlla che lo SHA-256 sia quello pubblicato nelle note della release e lo avvia: l'installer chiude AppIP, la aggiorna e mantiene le impostazioni. Con **Controlla automaticamente** il controllo avviene una volta al giorno e una notifica ti avvisa: clicca la notifica o la voce *Aggiorna ad AppIP X.Y.Z...* in cima al menu. In alternativa scarica e avvia a mano l'ultima versione: l'installer aggiorna quella presente.
+
+### Non vedo l'IPv6 / PUB6 è "non disponibile"
+L'IPv6 si attiva da **Dettagli da mostrare → IPv6**. Se la scheda non ha un indirizzo IPv6 globale (molte reti aziendali usano solo IPv4) la riga IPv6 non compare, e **PUB6** dice *non disponibile*: la tua connessione a Internet non usa IPv6.
+
+### La riga Wi-Fi non mostra banda o velocità
+Questi dati arrivano dal driver della scheda Wi-Fi. Se Windows nasconde il nome della rete (vedi sopra), mancano anche questi: attiva la Posizione.
+
 ### Il ping non c'è
 È **disattivato di default** per non generare traffico. Attivalo dal menu **Ping**.
 
@@ -33,4 +42,4 @@ Tasto destro → **Schede di rete** e togli la spunta. Le schede virtuali sono g
 Di default segue la lingua di Windows. Tasto destro → **Lingua / Language** e scegli quella che preferisci. Vuoi un'altra lingua? Vedi [[Lingue e traduzioni|Lingue-e-traduzioni]].
 
 ### AppIP invia dati da qualche parte?
-No. Le uniche connessioni sono la lettura dell'IP pubblico e, se attivato, il ping verso `1.1.1.1` / `8.8.8.8` e il router. Nessuna telemetria.
+No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Nessuna telemetria.

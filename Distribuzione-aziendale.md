@@ -36,6 +36,10 @@ AppIP e l'installer seguono la lingua di Windows (italiano, inglese o un'altra l
 ## Rete
 - IP pubblico: HTTPS verso `api.ipify.org`, `icanhazip.com`, `checkip.amazonaws.com` (ogni 5 minuti e a ogni cambio di rete)
 - Ping (solo se attivato dall'utente): ICMP verso il gateway, `1.1.1.1`, `8.8.8.8`
+- IP pubblico IPv6 (solo con *Dettagli da mostrare → IPv6*): HTTPS verso `api6.ipify.org`, `ipv6.icanhazip.com`
+- Aggiornamenti (solo su richiesta o con il controllo automatico attivo): HTTPS verso `api.github.com`; il download dell'installer arriva da `github.com` / `objects.githubusercontent.com`
+
+Per gestire gli aggiornamenti centralmente lascia spento il controllo automatico (è il default) e distribuisci le nuove versioni con `/silent`. Le opzioni si possono preimpostare in `%APPDATA%\AppIP\settings.txt`: `ipv6=0|1`, `mac=0|1`, `dhcp=0|1`, `wifiinfo=0|1`, `updates=0|1`.
 
 ## Fissare l'icona sulla barra per tutti
 Si può fare con un file di layout della barra delle applicazioni (criterio di gruppo / Intune), usando il collegamento del menu Start indicato sopra.
