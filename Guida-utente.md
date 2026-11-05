@@ -41,6 +41,7 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | Lingua / Language | automatica (come Windows), italiano, inglese o altre lingue disponibili: vedi [[Lingue e traduzioni|Lingue-e-traduzioni]] |
 | Sempre in primo piano | il widget resta sopra a tutte le finestre |
 | Avvia con Windows | avvio automatico all'accesso |
+| Informazioni su AppIP | versione, autore, licenza MIT e link al progetto su GitHub |
 | Esci | chiude AppIP |
 
 ## La barra delle applicazioni
