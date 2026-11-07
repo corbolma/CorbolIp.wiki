@@ -35,6 +35,15 @@ Questi dati arrivano dal driver della scheda Wi-Fi. Se Windows nasconde il nome 
 ### Il ping non c'è
 È **disattivato di default** per non generare traffico. Attivalo dal menu **Ping**.
 
+### Il test velocità dice "troppi test in poco tempo da questa rete"
+Cloudflare limita i test ripetuti dallo stesso IP pubblico; in ufficio l'IP pubblico è condiviso da tutti i colleghi. Aspetta il tempo indicato nel messaggio (di solito fino a un'ora), oppure usa un altro server dal campo **Server**.
+
+### Il test velocità dà valori più bassi di quelli del contratto
+Il risultato è la velocità reale in quel momento, misurata dal PC: contano il Wi-Fi (meglio il cavo), gli altri dispositivi che usano la rete, la VPN e il proxy o firewall aziendale. Una linea ADSL raggiunge di solito il 70-90% della velocità nominale, e meno se il PC è lontano dalla centrale. Ripeti il test in momenti diversi prima di trarre conclusioni.
+
+### Il test velocità mostra "HTTP" accanto al jitter
+La rete blocca il ping (ICMP), come capita spesso nelle reti aziendali, quindi la latenza è misurata con richieste HTTP. È di solito qualche decina di ms più alta di quella di un ping.
+
 ### Vedo schede di rete che non mi interessano
 Tasto destro → **Schede di rete** e togli la spunta. Le schede virtuali sono già nascoste di default.
 
@@ -42,4 +51,4 @@ Tasto destro → **Schede di rete** e togli la spunta. Le schede virtuali sono g
 Di default segue la lingua di Windows. Tasto destro → **Lingua / Language** e scegli quella che preferisci. Vuoi un'altra lingua? Vedi [[Lingue e traduzioni|Lingue-e-traduzioni]].
 
 ### AppIP invia dati da qualche parte?
-No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Nessuna telemetria.
+No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*. Nessuna telemetria.

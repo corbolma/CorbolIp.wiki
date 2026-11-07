@@ -49,6 +49,7 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | Aggiorna | rilegge subito tutte le informazioni |
 | *Aggiorna ad AppIP X.Y.Z...* | compare solo quando c'è una nuova versione |
 | Copia tutto | copia negli appunti tutti i dati, MAC compresi |
+| Test velocità... | apre la finestra del test di velocità della linea (vedi sotto) |
 | Schede di rete | scegli quali schede mostrare; *Nascondi schede virtuali* (Hyper-V, WSL, VMware, VirtualBox, Docker, Bluetooth) è attivo di default |
 | Dettagli da mostrare | IPv6, indirizzo MAC, DHCP o statico, dettagli Wi-Fi (vedi sopra) |
 | Aspetto | tema automatico/scuro/chiaro, opacità, modalità compatta |
@@ -59,6 +60,31 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | Aggiornamenti | *Controlla ora*, oppure *Controlla automaticamente* una volta al giorno (spento di default). Vedi [[Domande frequenti|Domande-frequenti]] |
 | Informazioni su AppIP | versione, autore, licenza MIT e link al progetto su GitHub |
 | Esci | chiude AppIP |
+
+## Test velocità
+Dal menu **Test velocità...** si apre una finestra che misura la connessione a Internet (ADSL, fibra, 4G...). Il test parte solo quando premi **Avvia** e dura circa 20 secondi; **Interrompi** lo ferma.
+
+| Valore | Cosa misura |
+|---|---|
+| **Latenza** | tempo di andata e ritorno verso il server, in ms (mediana di 10 misure). Sotto c'è il **jitter**, cioè quanto varia la latenza da una misura all'altra, e il metodo usato: **ICMP** (ping) oppure **HTTP** se la rete blocca il ping |
+| **Download** | velocità di ricezione in Mbit/s, con 6 connessioni in parallelo per 10 secondi |
+| **Upload** | velocità di invio in Mbit/s, con 4 connessioni in parallelo per 10 secondi |
+
+**Copia risultato** copia una riga pronta da incollare in una mail o in un ticket, ad esempio:
+*Test velocità 07/11/2026 17:14 - Download 373 Mbit/s · Upload 437 Mbit/s · Latenza 87 ms (jitter 38,1 ms, ICMP) - speed.cloudflare.com (MXP)*.
+La sigla tra parentesi è il centro dati che ha risposto (MXP = Milano).
+
+### Server
+Di default il test usa `speed.cloudflare.com`. Nel campo **Server** puoi scrivere:
+- l'indirizzo base di un server compatibile con le API di Cloudflare (`/__down`, `/__up`), ad esempio `https://speed.example.com`: test completo;
+- l'indirizzo di un **file** da scaricare, ad esempio su un server aziendale (`https://server/test.bin`): solo latenza e download. Il file deve essere abbastanza grande da non finire prima di 10 secondi (con una linea veloce servono centinaia di MB).
+
+Il server scelto viene ricordato; **Predefinito** torna a Cloudflare.
+
+### Da sapere
+- Il test usa tutta la banda disponibile: durante la misura le altre attività di rete rallentano, e altri download in corso abbassano il risultato.
+- Con il Wi-Fi il risultato dipende anche dal segnale: per misurare la linea usa il cavo, se puoi.
+- Se la latenza è più alta del previsto, può dipendere dal percorso IPv6, che su alcune linee è più lento di IPv4.
 
 ## La barra delle applicazioni
 Se hai fissato AppIP dal menu Start, il tasto destro sulla sua icona mostra (solo mentre è in esecuzione):

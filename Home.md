@@ -9,6 +9,7 @@
 - Wi-Fi: nome della rete, segnale, banda, canale, standard e velocità
 - VPN attiva
 - ping verso router e Internet (opzionale)
+- test velocità della linea (ADSL, fibra, 4G): latenza, download e upload, a richiesta
 - controllo degli aggiornamenti da GitHub (opzionale)
 
 Interfaccia in **italiano e inglese**; altre lingue si aggiungono con un file di testo.
