@@ -50,6 +50,7 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | *Aggiorna ad AppIP X.Y.Z...* | compare solo quando c'è una nuova versione |
 | Copia tutto | copia negli appunti tutti i dati, MAC compresi |
 | Test velocità... | apre la finestra del test di velocità della linea (vedi sotto) |
+| Diagnosi rete... | controlla la connessione e spiega dov'è il problema (vedi sotto) |
 | Schede di rete | scegli quali schede mostrare; *Nascondi schede virtuali* (Hyper-V, WSL, VMware, VirtualBox, Docker, Bluetooth) è attivo di default |
 | Dettagli da mostrare | IPv6, indirizzo MAC, DHCP o statico, dettagli Wi-Fi (vedi sopra) |
 | Aspetto | tema automatico/scuro/chiaro, opacità, modalità compatta |
@@ -85,6 +86,32 @@ Il server scelto viene ricordato; **Predefinito** torna a Cloudflare.
 - Il test usa tutta la banda disponibile: durante la misura le altre attività di rete rallentano, e altri download in corso abbassano il risultato.
 - Con il Wi-Fi il risultato dipende anche dal segnale: per misurare la linea usa il cavo, se puoi.
 - Se la latenza è più alta del previsto, può dipendere dal percorso IPv6, che su alcune linee è più lento di IPv4.
+
+## Diagnosi rete
+Quando *"Internet non va"*, dal menu **Diagnosi rete...** si apre una finestra che in pochi secondi fa una serie di controlli e dice, in parole semplici, dove sta probabilmente il problema e cosa fare. Parte da sola all'apertura; **Ripeti** la rifà, **Interrompi** la ferma.
+
+| Controllo | Cosa verifica |
+|---|---|
+| **Connessione** | che ci sia una scheda attiva (Wi-Fi o cavo) con un gateway |
+| **Indirizzo IP** | che il PC abbia un indirizzo valido. Un indirizzo **169.254.x.x** vuol dire che il router non ha assegnato l'indirizzo (DHCP) |
+| **Wi-Fi** | qualità del segnale, banda e canale (sotto il 50% è debole, sotto il 25% molto debole) |
+| **Router (gateway)** | 4 ping al router: risposte perse o tempi alti indicano problemi di Wi-Fi o cavo |
+| **Ping Internet** | 4 ping a `1.1.1.1` (o `8.8.8.8`) |
+| **DNS** | che il server DNS risponda davvero, con un nome inventato che non può essere già nella memoria di Windows |
+| **Accesso a Internet** | lo stesso controllo che fa Windows (`www.msftconnecttest.com`): scopre le reti con pagina di accesso (hotel, treni, reti ospiti) |
+| **Navigazione HTTPS** | una richiesta a un sito sicuro (`www.cloudflare.com/cdn-cgi/trace`), che mostra anche l'IP pubblico |
+| **VPN** | se c'è una VPN attiva |
+
+Ogni riga ha un pallino: **verde** tutto bene, **arancione** funziona ma con qualche problema, **rosso** errore, **grigio** solo informazione. Passando con il mouse su una riga si legge il dettaglio completo.
+
+Sotto i controlli c'è la **conclusione**, ad esempio *Nessun problema trovato*, *Segnale Wi-Fi troppo debole*, *Il router non risponde*, *Nessuna uscita su Internet*, *Problema DNS*, *Serve un accesso dal browser*, *Connessioni sicure rifiutate*, *Navigazione bloccata*.
+
+**Copia report** copia negli appunti la conclusione, l'esito di tutti i controlli e i dettagli delle schede di rete: è pronto da incollare in una mail o in un ticket per l'assistenza.
+
+### Da sapere
+- Molti router e reti aziendali bloccano il ping: se il ping non risponde ma la navigazione funziona, la riga diventa grigia e non viene considerata un problema.
+- La diagnosi guarda la scheda di rete principale anche se l'hai nascosta dal widget.
+- Il report contiene nome del PC, indirizzi IP e MAC: mandalo solo a chi deve aiutarti.
 
 ## La barra delle applicazioni
 Se hai fissato AppIP dal menu Start, il tasto destro sulla sua icona mostra (solo mentre è in esecuzione):

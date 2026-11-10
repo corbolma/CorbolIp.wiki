@@ -44,6 +44,12 @@ Il risultato è la velocità reale in quel momento, misurata dal PC: contano il 
 ### Il test velocità mostra "HTTP" accanto al jitter
 La rete blocca il ping (ICMP), come capita spesso nelle reti aziendali, quindi la latenza è misurata con richieste HTTP. È di solito qualche decina di ms più alta di quella di un ping.
 
+### La diagnosi rete dice "Serve un accesso dal browser"
+La rete chiede di accedere da una pagina web, come negli hotel, sui treni o nelle reti ospiti. Apri il browser: di solito la pagina compare da sola, altrimenti prova ad aprire un sito qualsiasi. Dopo l'accesso premi **Ripeti**.
+
+### La diagnosi rete dice "Connessioni sicure rifiutate"
+I siti rispondono ma i loro certificati non vengono accettati. Controlla prima che data e ora del PC siano giuste; in azienda può dipendere dal proxy o dall'antivirus che controllano il traffico: manda il report all'assistenza con **Copia report**.
+
 ### Vedo schede di rete che non mi interessano
 Tasto destro → **Schede di rete** e togli la spunta. Le schede virtuali sono già nascoste di default.
 
@@ -51,4 +57,4 @@ Tasto destro → **Schede di rete** e togli la spunta. Le schede virtuali sono g
 Di default segue la lingua di Windows. Tasto destro → **Lingua / Language** e scegli quella che preferisci. Vuoi un'altra lingua? Vedi [[Lingue e traduzioni|Lingue-e-traduzioni]].
 
 ### AppIP invia dati da qualche parte?
-No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*. Nessuna telemetria.
+No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*; la diagnosi rete fa ping, una richiesta DNS e due richieste web (`www.msftconnecttest.com` e `www.cloudflare.com`) solo quando la apri. Nessuna telemetria.
