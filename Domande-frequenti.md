@@ -60,7 +60,13 @@ Di default segue la lingua di Windows. Tasto destro → **Lingua / Language** e 
 Apri **Assistente AI...**, scegli il modello e premi **Scarica**. Se il PC ha poca RAM, scegli Qwen3.5 2B.
 
 ### L'assistente locale è lento
-Su un PC senza scheda video adatta una risposta può richiedere 20-60 secondi. Prova **Usa la scheda video (GPU)**, oppure il modello 2B, che è più veloce.
+Sul processore una risposta può richiedere un minuto e mezzo; con **Usa la scheda video (GPU)** (attiva di default) circa mezzo minuto anche con la scheda integrata. Se resta lento, prova il modello 2B.
+
+### Il test velocità dice "possibili problemi" ma Internet va
+Il commento guarda cosa serve alle videochiamate: con jitter sopra 30 ms o upload sotto 3 Mbit/s la navigazione funziona, ma audio e video in Teams o Zoom possono scattare. Prova con il cavo invece del Wi-Fi e ripeti il test in un altro momento.
+
+### Cosa c'è nel registro eventi?
+Solo quello che AppIP vede già: rete collegata o scollegata, cambi di rete, IP, Wi-Fi e VPN, segnale debole, sospensione del PC e, con il ping attivo, router o Internet che non rispondono. Nessun sito visitato e nessun dato personale oltre ai nomi delle reti. Si apre da **Registro eventi → Apri il registro**.
 
 ### AppIP invia dati da qualche parte?
 No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*; la diagnosi rete fa ping, una richiesta DNS e due richieste web (`www.msftconnecttest.com` e `www.cloudflare.com`) solo quando la apri. L'assistente AI è spento di default: quello locale lavora sul PC; Claude o un servizio compatibile OpenAI ricevono i risultati della diagnosi, con i dati personali sostituiti da segnaposti, solo quando premi *Spiega* o *Prepara segnalazione*. Nessuna telemetria.

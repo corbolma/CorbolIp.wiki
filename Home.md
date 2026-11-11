@@ -12,6 +12,7 @@
 - test velocità della linea (ADSL, fibra, 4G): latenza, download e upload, a richiesta
 - diagnosi rete: trova dove sta il problema quando Internet non va e prepara il report per l'assistenza
 - assistente AI (opzionale): spiega la diagnosi e scrive la segnalazione, anche con un modello locale sul PC
+- registro degli eventi di rete (cadute, cambi di rete, VPN) degli ultimi 30 giorni
 - controllo degli aggiornamenti da GitHub (opzionale)
 
 Interfaccia in **italiano e inglese**; altre lingue si aggiungono con un file di testo.

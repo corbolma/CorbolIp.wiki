@@ -52,6 +52,7 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | Test velocità... | apre la finestra del test di velocità della linea (vedi sotto) |
 | Diagnosi rete... | controlla la connessione e spiega dov'è il problema (vedi sotto) |
 | Assistente AI... | attiva e configura l'assistente che spiega la diagnosi e scrive le segnalazioni (vedi sotto) |
+| Registro eventi | *Registra gli eventi di rete* (acceso di default) e *Apri il registro* (vedi sotto) |
 | Schede di rete | scegli quali schede mostrare; *Nascondi schede virtuali* (Hyper-V, WSL, VMware, VirtualBox, Docker, Bluetooth) è attivo di default |
 | Dettagli da mostrare | IPv6, indirizzo MAC, DHCP o statico, dettagli Wi-Fi (vedi sopra) |
 | Aspetto | tema automatico/scuro/chiaro, opacità, modalità compatta |
@@ -75,6 +76,8 @@ Dal menu **Test velocità...** si apre una finestra che misura la connessione a 
 **Copia risultato** copia una riga pronta da incollare in una mail o in un ticket, ad esempio:
 *Test velocità 07/11/2026 17:14 - Download 373 Mbit/s · Upload 437 Mbit/s · Latenza 87 ms (jitter 38,1 ms, ICMP) - speed.cloudflare.com (MXP)*.
 La sigla tra parentesi è il centro dati che ha risposto (MXP = Milano).
+
+Sotto i risultati una riga dice per cosa basta la linea: ad esempio *Adatta a videochiamate HD, streaming 4K e lavoro da remoto*, oppure *Videochiamate: possibili problemi (jitter alto…)*. Le soglie: per le videochiamate HD circa 4 Mbit/s in download e 3 in upload, latenza sotto 100 ms e jitter sotto 30 ms; per lo streaming 4K circa 25 Mbit/s. La riga è inclusa anche in **Copia risultato**.
 
 ### Server
 Di default il test usa `speed.cloudflare.com`. Nel campo **Server** puoi scrivere:
@@ -113,6 +116,7 @@ Sotto i controlli c'è la **conclusione**, ad esempio *Nessun problema trovato*,
 - Molti router e reti aziendali bloccano il ping: se il ping non risponde ma la navigazione funziona, la riga diventa grigia e non viene considerata un problema.
 - La diagnosi guarda la scheda di rete principale anche se l'hai nascosta dal widget.
 - Il report contiene nome del PC, indirizzi IP e MAC: mandalo solo a chi deve aiutarti.
+- Il report contiene anche gli eventi di rete delle ultime 24 ore (vedi *Registro eventi*).
 
 ## Assistente AI
 Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu, con la spunta *Usa l'assistente AI nella diagnosi rete*. Da quel momento nella finestra Diagnosi rete compaiono:
@@ -129,15 +133,27 @@ Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu,
 
 **Prova connessione** controlla che l'assistente risponda.
 
+### Controlli in più
+- Se in **Prepara segnalazione** citi un sito, un indirizzo web o un IP (ad esempio *non si apre intranet.azienda.it*), AppIP lo controlla prima di chiamare l'assistente (risoluzione DNS e risposta del sito, oppure ping) e gli passa i risultati.
+- Con **Claude** o un **servizio compatibile OpenAI** l'assistente può chiedere da sé fino a 5 controlli per risposta: ping, percorso (traceroute), porta TCP, DNS, risposta di un sito, eventi di rete recenti. Nel riquadro compaiono mentre li esegue (*» ping 8.8.8.8 → ...*) e *Copia report* li elenca in fondo alla risposta.
+- L'assistente locale non sceglie i controlli da sé: è un modello piccolo e nelle prove diceva di aver controllato cose che non aveva controllato.
+
 ### Assistente locale
 - Modello e llama.cpp si scaricano in `%LOCALAPPDATA%\AppIP\ai`, con controllo SHA-256; un download interrotto riprende da dove era arrivato.
 - Se **AppPad** ha già scaricato l'assistente locale, AppIP usa i suoi file senza scaricarli di nuovo (e non li cancella mai).
 - Parte alla prima richiesta (la prima volta può volerci fino a un minuto) e si chiude da solo dopo 5 minuti senza richieste, liberando 2-4 GB di RAM.
-- **Usa la scheda video (GPU)** può renderlo più veloce sui PC con una scheda adatta; se dà problemi, toglila.
+- **Usa la scheda video (GPU)** (attiva di default) lo rende circa 3 volte più veloce anche con la scheda integrata di un portatile. Se llama-server si chiude all'improvviso, AppIP riparte da solo sul processore e rifà la risposta; se succede spesso, togli la spunta.
 - **Elimina i file scaricati da AppIP** libera lo spazio; anche la disinstallazione di AppIP li cancella.
 
 ### Privacy
 Con **Nascondi nome del PC, dominio, utente, rete Wi-Fi, MAC e IP pubblico** (attiva di default) quei dati, e gli indirizzi IPv6, vengono sostituiti da segnaposti come `[WIFI]` o `[PUBLIC_IP]` prima dell'invio; nella risposta i valori veri vengono rimessi solo sul PC. Le chiavi API sono salvate in `settings.txt` cifrate per l'utente Windows (DPAPI): copiate su un altro PC non funzionano.
+
+## Registro eventi
+AppIP annota in un file gli eventi di rete che vede: cadute e ritorno della rete, cambi di rete, indirizzo IP, gateway, rete Wi-Fi o VPN, segnale Wi-Fi debole, sospensione e ripresa del PC, IP pubblico cambiato e, **solo con il ping attivo**, router o Internet che non rispondono (due ping persi di fila) e quando tornano. Non genera traffico in più.
+
+- Il file è `%APPDATA%\AppIP\events.log` e tiene gli ultimi 30 giorni; **Registro eventi → Apri il registro** lo apre nel Blocco note.
+- **Registro eventi → Registra gli eventi di rete** lo spegne o lo riaccende.
+- Gli eventi delle ultime 24 ore finiscono nel report della diagnosi e nei dati per l'assistente AI (senza l'IP pubblico), così si capisce se la connessione è caduta anche prima.
 
 ## La barra delle applicazioni
 Se hai fissato AppIP dal menu Start, il tasto destro sulla sua icona mostra (solo mentre è in esecuzione):
