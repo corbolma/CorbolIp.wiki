@@ -56,5 +56,11 @@ Tasto destro → **Schede di rete** e togli la spunta. Le schede virtuali sono g
 ### AppIP è in inglese (o in italiano) ma voglio l'altra lingua
 Di default segue la lingua di Windows. Tasto destro → **Lingua / Language** e scegli quella che preferisci. Vuoi un'altra lingua? Vedi [[Lingue e traduzioni|Lingue-e-traduzioni]].
 
+### L'assistente locale dice che non è ancora scaricato
+Apri **Assistente AI...**, scegli il modello e premi **Scarica**. Se il PC ha poca RAM, scegli Qwen3.5 2B.
+
+### L'assistente locale è lento
+Su un PC senza scheda video adatta una risposta può richiedere 20-60 secondi. Prova **Usa la scheda video (GPU)**, oppure il modello 2B, che è più veloce.
+
 ### AppIP invia dati da qualche parte?
-No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*; la diagnosi rete fa ping, una richiesta DNS e due richieste web (`www.msftconnecttest.com` e `www.cloudflare.com`) solo quando la apri. Nessuna telemetria.
+No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*; la diagnosi rete fa ping, una richiesta DNS e due richieste web (`www.msftconnecttest.com` e `www.cloudflare.com`) solo quando la apri. L'assistente AI è spento di default: quello locale lavora sul PC; Claude o un servizio compatibile OpenAI ricevono i risultati della diagnosi, con i dati personali sostituiti da segnaposti, solo quando premi *Spiega* o *Prepara segnalazione*. Nessuna telemetria.
