@@ -129,6 +129,7 @@ Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu,
 |---|---|---|
 | **Assistente locale sul PC (Qwen)** - predefinito | niente chiave. Si scarica una volta sola con **Scarica**: Qwen3.5 2B (1,2 GB, PC con 8 GB di RAM) o 4B (2,6 GB, PC con 16 GB di RAM, consigliato se c'è abbastanza memoria) più llama.cpp (25-38 MB) | restano sul PC |
 | **Claude (Anthropic)** | una chiave API da console.anthropic.com (a pagamento, a consumo) | `api.anthropic.com` |
+| **Claude Code** | Claude Code installato sul PC e il login con il proprio account Claude: usa il tuo abbonamento, **solo per uso personale** | Anthropic, tramite Claude Code |
 | **Servizio compatibile OpenAI** | indirizzo, modello ed eventuale chiave (OpenAI, OpenRouter, oppure Ollama / LM Studio sul PC) | il servizio indicato |
 
 **Prova connessione** controlla che l'assistente risponda.
@@ -136,7 +137,7 @@ Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu,
 ### Controlli in più
 - Se in **Prepara segnalazione** citi un sito, un indirizzo web o un IP (ad esempio *non si apre intranet.azienda.it*), AppIP lo controlla prima di chiamare l'assistente (risoluzione DNS e risposta del sito, oppure ping) e gli passa i risultati.
 - Con **Claude** o un **servizio compatibile OpenAI** l'assistente può chiedere da sé fino a 5 controlli per risposta: ping, percorso (traceroute), porta TCP, DNS, risposta di un sito, eventi di rete recenti. Nel riquadro compaiono mentre li esegue (*» ping 8.8.8.8 → ...*) e *Copia report* li elenca in fondo alla risposta.
-- L'assistente locale non sceglie i controlli da sé: è un modello piccolo e nelle prove diceva di aver controllato cose che non aveva controllato.
+- L'assistente locale e Claude Code non scelgono i controlli da sé (Claude Code parte senza strumenti). L'assistente locale poi è un modello piccolo e nelle prove diceva di aver controllato cose che non aveva controllato.
 
 ### Assistente locale
 - Modello e llama.cpp si scaricano in `%LOCALAPPDATA%\AppIP\ai`, con controllo SHA-256; un download interrotto riprende da dove era arrivato.
@@ -144,6 +145,9 @@ Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu,
 - Parte alla prima richiesta (la prima volta può volerci fino a un minuto) e si chiude da solo dopo 5 minuti senza richieste, liberando 2-4 GB di RAM.
 - **Usa la scheda video (GPU)** (attiva di default) lo rende circa 3 volte più veloce anche con la scheda integrata di un portatile. Se llama-server si chiude all'improvviso, AppIP riparte da solo sul processore e rifà la risposta; se succede spesso, togli la spunta.
 - **Elimina i file scaricati da AppIP** libera lo spazio; anche la disinstallazione di AppIP li cancella.
+
+### Claude Code
+Per chi ha già Claude Code e un abbonamento Claude: niente chiave API e niente costi a consumo, le richieste rientrano nei limiti dell'abbonamento. AppIP avvia `claude -p` **senza strumenti** (non può leggere file né eseguire comandi), senza server MCP e senza salvare la sessione, da una cartella vuota, e gli passa solo il testo della diagnosi (anonimizzato, se l'opzione è attiva). Il modello può essere quello predefinito di Claude Code oppure opus, sonnet o haiku. L'abbonamento è personale: non è una soluzione da distribuire ai colleghi, per loro c'è l'assistente locale.
 
 ### Privacy
 Con **Nascondi nome del PC, dominio, utente, rete Wi-Fi, MAC e IP pubblico** (attiva di default) quei dati, e gli indirizzi IPv6, vengono sostituiti da segnaposti come `[WIFI]` o `[PUBLIC_IP]` prima dell'invio; nella risposta i valori veri vengono rimessi solo sul PC. Le chiavi API sono salvate in `settings.txt` cifrate per l'utente Windows (DPAPI): copiate su un altro PC non funzionano.
