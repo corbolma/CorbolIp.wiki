@@ -5,15 +5,16 @@ Non serve Visual Studio né l'SDK .NET: si usa il compilatore C# di .NET Framewo
 ## File
 | File | Contenuto |
 |---|---|
-| `AppIP.cs` | l'app (widget, tray, raccolta dati, Jump List) |
-| `Setup.cs` | l'installer, che contiene `AppIP.exe` come risorsa |
+| `CorbolIp.cs` | l'app (widget, tray, raccolta dati, Jump List) |
+| `Setup.cs` | l'installer, che contiene `CorbolIp.exe` come risorsa |
 | `Version.cs` | versione condivisa da app e installer |
+| `OldApp.cs` | passaggio dal nome precedente (AppIP): sposta i dati e toglie la vecchia installazione |
 | `Lang.cs` | lingua dell'interfaccia (`L.T`, `L.F`), condiviso da app e installer |
 | `lang\*.txt` | traduzioni in altre lingue, incorporate automaticamente dalla build; vedi [[Lingue e traduzioni|Lingue-e-traduzioni]] |
 | `lang-check.ps1` | rigenera `lang\_template.txt` e controlla le traduzioni |
-| `make-icon.ps1` | genera `appip.ico` e `icon-preview.png` |
-| `build.bat` | compila `AppIP.exe` |
-| `build-installer.bat` | compila app + installer in `dist\AppIP-Setup-X.Y.Z.exe` |
+| `make-icon.ps1` | genera `corbolip.ico` e `icon-preview.png` |
+| `build.bat` | compila `CorbolIp.exe` |
+| `build-installer.bat` | compila app + installer in `dist\CorbolIp-Setup-X.Y.Z.exe` |
 | `bump-version.ps1` | aggiorna la versione in `Version.cs` |
 
 ## Compilare
@@ -21,7 +22,7 @@ Non serve Visual Studio né l'SDK .NET: si usa il compilatore C# di .NET Framewo
 build.bat
 build-installer.bat
 ```
-Chiudi AppIP prima di compilare (`AppIP.exe /exit`), altrimenti l'exe è bloccato.
+Chiudi CorbolIp prima di compilare (`CorbolIp.exe /exit`), altrimenti l'exe è bloccato.
 
 Ogni testo visibile va scritto con `L.T("italiano", "english")` (o `L.F(...)` con segnaposto `{0}`); dopo aver aggiunto o cambiato testi, lancia `lang-check.ps1`.
 
@@ -34,10 +35,10 @@ build-installer.bat 2.0.0     :: versione esplicita
 
 ## Pubblicare una release
 ```bat
-git commit -am "AppIP 1.0.2: ..."
+git commit -am "CorbolIp 1.0.2: ..."
 git tag v1.0.2
 git push --follow-tags
-gh release create v1.0.2 dist\AppIP-Setup-1.0.2.exe --title "AppIP 1.0.2" --notes "..."
+gh release create v1.0.2 dist\CorbolIp-Setup-1.0.2.exe --title "CorbolIp 1.0.2" --notes "..."
 ```
 
 ## Comandi dell'app

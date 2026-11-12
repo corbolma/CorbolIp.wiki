@@ -1,6 +1,10 @@
-# AppIP
+**Italiano** · [English](English)
 
-**AppIP** è un piccolo widget per il desktop di Windows 10/11, in stile *conky*, con un'icona nella barra vicino all'orologio. Mostra a colpo d'occhio:
+# CorbolIp
+
+> **Prima si chiamava AppIP** (fino alla versione 1.7.2). Chi ha AppIP installata riceve CorbolIp con il normale aggiornamento, con tutte le impostazioni: vedi [[Passaggio da AppIP a CorbolIp|Installazione#passaggio-da-appip-a-corbolip]].
+
+**CorbolIp** è un piccolo widget per il desktop di Windows 10/11, in stile *conky*, con un'icona nella barra vicino all'orologio. Mostra a colpo d'occhio:
 
 - nome macchina e dominio
 - IP, gateway, DNS e MAC di ogni scheda di rete, con DHCP/statico e scadenza del lease
@@ -17,7 +21,7 @@
 
 Interfaccia in **italiano e inglese**; altre lingue si aggiungono con un file di testo.
 
-**[⬇ Scarica l'ultima versione](https://github.com/corbolma/AppIP/releases/latest)**
+**[⬇ Scarica l'ultima versione](https://github.com/corbolma/CorbolIp/releases/latest)**
 
 ## Pagine
 - [[Installazione]]: come installare, aggiornare e disinstallare
@@ -27,4 +31,4 @@ Interfaccia in **italiano e inglese**; altre lingue si aggiungono con un file di
 - [[Lingue e traduzioni|Lingue-e-traduzioni]]: cambiare lingua e aggiungere una traduzione
 - [[Compilare e rilasciare|Compilare-e-rilasciare]]: per chi vuole modificare il codice
 
-Hai trovato un problema o hai un'idea? [Apri una segnalazione](https://github.com/corbolma/AppIP/issues).
+Hai trovato un problema o hai un'idea? [Apri una segnalazione](https://github.com/corbolma/CorbolIp/issues).

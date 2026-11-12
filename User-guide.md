@@ -1,0 +1,171 @@
+# User guide
+
+## The widget
+The widget stays **stuck to the desktop**: it sits below open windows, stays visible when you press **Win+D** and does not appear in Alt+Tab.
+
+- **Move it:** drag it with the mouse; the position is remembered.
+- **Copy a value:** click the computer name or any value (IP, IPv6, public IP, gateway, DNS, MAC, Wi-Fi) → *"copied ✓"* appears.
+- **Menu:** right-click the widget.
+
+### The rows
+| Row | Content |
+|---|---|
+| Title | computer name (click to copy it) and domain, if any |
+| **PUB** | public IP, refreshed every 5 minutes and whenever the network changes |
+| **PUB6** | public IPv6; only with *Details to show → IPv6* |
+| **PING** | latency to the router (**GW**) and the Internet (**NET**); only if ping is on |
+| **VPN** | IP and name of the VPN, only when a VPN is active |
+| **SPEED** | download ↓ and upload ↑ speed, with a graph of the last 60 seconds |
+| Adapters | for each adapter: name (and for Wi-Fi: network and signal), **IP**, **IPv6**, **GW**, **DNS**, **MAC**, **Wi-Fi** (see below) |
+
+### Adapter details
+From the **Details to show** menu choose which rows to see:
+
+| Detail | What it shows | Default |
+|---|---|---|
+| IPv6 | the adapter's IPv6 address (global, the stable one and not the temporary ones) and the **PUB6** row; the widget gets wider | off |
+| MAC address | **MAC** row | on |
+| DHCP or static | to the right of the IP: *DHCP · 7h* (time left on the lease) or *static* | on |
+| Wi-Fi details | **Wi-Fi** row: band (2.4 / 5 / 6 GHz), channel, standard (Wi-Fi 4/5/6/6E/7) and link speed | on |
+
+*Copy all* always includes every detail, even hidden ones: IPv6 and IPv6 DNS, DHCP server and lease expiry date, Wi-Fi signal strength in dBm.
+
+Ping colors: **green** below 60 ms, **yellow** up to 150 ms, **red** above that or on timeout.
+When a VPN is active, the orange **VPN** badge and the orange side bar appear.
+
+## The icon next to the clock
+- **Mouse over:** computer name, IP and public IP
+- **Click:** notification with IP, DNS and VPN
+- **Double-click:** shows/hides the widget
+- **Right-click:** same menu as the widget
+
+On Windows 11 the icon may end up under the **^** arrow: drag it onto the taskbar to keep it always visible.
+
+## The menu
+| Item | What it does |
+|---|---|
+| *CorbolIp X.Y.Z* | version in use |
+| Show widget | shows or hides the widget |
+| Refresh | reads all information again right away |
+| *Update to CorbolIp X.Y.Z...* | appears only when there is a new version |
+| Copy all | copies all data to the clipboard, MAC addresses included |
+| Speed test... | opens the line speed test window (see below) |
+| Network diagnostics... | checks the connection and explains where the problem is (see below) |
+| AI assistant... | turns on and sets up the assistant that explains the diagnostics and writes support requests (see below) |
+| Event log | *Record network events* (on by default) and *Open the log* (see below) |
+| Network adapters | choose which adapters to show; *Hide virtual adapters* (Hyper-V, WSL, VMware, VirtualBox, Docker, Bluetooth) is on by default |
+| Details to show | IPv6, MAC address, DHCP or static, Wi-Fi details (see above) |
+| Appearance | automatic/dark/light theme, opacity, compact mode |
+| Ping | off (default) or every 2, 5, 10, 30, 60 seconds |
+| Lingua / Language | automatic (same as Windows), Italian, English or other available languages: see [[Languages and translations|Languages-and-translations]] |
+| Always on top | the widget stays above all windows |
+| Start with Windows | starts automatically when you sign in |
+| Updates | *Check now*, or *Check automatically (once a day)* (off by default). See [[FAQ]] |
+| About CorbolIp | version, author, MIT license and link to the project on GitHub |
+| Exit | closes CorbolIp |
+
+## Speed test
+**Speed test...** in the menu opens a window that measures the Internet connection (ADSL, fiber, 4G...). The test starts only when you press **Start** and takes about 20 seconds; **Stop** stops it.
+
+| Value | What it measures |
+|---|---|
+| **Latency** | round-trip time to the server, in ms (median of 10 measurements). Below it there is the **jitter**, i.e. how much the latency varies from one measurement to the next, and the method used: **ICMP** (ping) or **HTTP** if the network blocks ping |
+| **Download** | receive speed in Mbit/s, with 6 parallel connections for 10 seconds |
+| **Upload** | send speed in Mbit/s, with 4 parallel connections for 10 seconds |
+
+**Copy result** copies a line ready to paste into an email or a ticket, for example:
+*Speed test 07/11/2026 17:14 - Download 373 Mbit/s · Upload 437 Mbit/s · Latency 87 ms (jitter 38.1 ms, ICMP) - speed.cloudflare.com (MXP)*.
+The code in brackets is the data center that answered (MXP = Milan).
+
+Below the results a line says what the line is good for: for example *Good for HD video calls, 4K streaming and remote work*, or *Video calls: possible problems (high jitter…)*. The thresholds: for HD video calls about 4 Mbit/s download and 3 upload, latency below 100 ms and jitter below 30 ms; for 4K streaming about 25 Mbit/s. The line is also included in **Copy result**.
+
+### Server
+By default the test uses `speed.cloudflare.com`. In the **Server** field you can write:
+- the base address of a server compatible with the Cloudflare API (`/__down`, `/__up`), for example `https://speed.example.com`: full test;
+- the address of a **file** to download, for example on a company server (`https://server/test.bin`): latency and download only. The file must be big enough not to finish before 10 seconds (a fast line needs hundreds of MB).
+
+The chosen server is remembered; **Default** goes back to Cloudflare.
+
+### Good to know
+- The test uses all the available bandwidth: other network activity slows down during the measurement, and other downloads in progress lower the result.
+- On Wi-Fi the result also depends on the signal: to measure the line use a cable, if you can.
+- If the latency is higher than expected, it may be due to the IPv6 route, which on some lines is slower than IPv4.
+
+## Network diagnostics
+When *"the Internet is down"*, **Network diagnostics...** in the menu opens a window that runs a series of checks in a few seconds and says, in plain words, where the problem probably is and what to do. It starts by itself when opened; **Run again** repeats it, **Stop** stops it.
+
+| Check | What it verifies |
+|---|---|
+| **Connection** | that there is an active adapter (Wi-Fi or cable) with a gateway |
+| **IP address** | that the PC has a valid address. A **169.254.x.x** address means the router did not assign an address (DHCP) |
+| **Wi-Fi** | signal quality, band and channel (below 50% is weak, below 25% very weak) |
+| **Router (gateway)** | 4 pings to the router: lost replies or high times point to Wi-Fi or cable problems |
+| **Internet ping** | 4 pings to `1.1.1.1` (or `8.8.8.8`) |
+| **DNS** | that the DNS server really answers, with a made-up name that cannot already be in the Windows cache |
+| **Internet access** | the same check Windows does (`www.msftconnecttest.com`): detects networks with a sign-in page (hotels, trains, guest networks) |
+| **HTTPS browsing** | a request to a secure site (`www.cloudflare.com/cdn-cgi/trace`), which also shows the public IP |
+| **VPN** | whether a VPN is active |
+
+Each row has a dot: **green** all good, **orange** works but with some issues, **red** error, **gray** information only. Hovering over a row shows the full detail.
+
+Below the checks there is the **conclusion**, for example *No problems found*, *Wi-Fi signal too weak*, *The router does not answer*, *No Internet connection*, *DNS problem*, *Browser sign-in required*, *Secure connections rejected*, *Browsing blocked*.
+
+**Copy report** copies the conclusion, the result of every check and the network adapter details to the clipboard: ready to paste into an email or a support ticket.
+
+### Good to know
+- Many routers and company networks block ping: if ping does not answer but browsing works, the row turns gray and is not counted as a problem.
+- The diagnostics look at the main network adapter even if you hid it from the widget.
+- The report contains the PC name, IP and MAC addresses: send it only to whoever needs to help you.
+- The report also contains the network events of the last 24 hours (see *Event log*).
+
+## AI assistant
+Optional and **off by default**. Turn it on from **AI assistant...** in the menu, by checking *Use the AI assistant in network diagnostics*. From then on the Network diagnostics window shows:
+- **Explain**: the assistant reads the results and explains in plain words what they mean and what to do;
+- **Write support request**: asks (optionally) to describe the problem in your own words and writes a text for support. **Copy report** copies it together with all the technical data;
+- **What is sent**: shows the exact text the assistant receives.
+
+### Which assistant
+| Choice | What you need | Where the data goes |
+|---|---|---|
+| **Local assistant on this PC (Qwen)** - default | no key. Downloaded once with **Download**: Qwen3.5 2B (1.2 GB, PCs with 8 GB of RAM) or 4B (2.6 GB, PCs with 16 GB of RAM, recommended if there is enough memory) plus llama.cpp (25-38 MB) | stays on the PC |
+| **Claude (Anthropic)** | an API key from console.anthropic.com (paid, pay-as-you-go) | `api.anthropic.com` |
+| **Claude Code** | Claude Code installed on the PC and signed in with your own Claude account: uses your subscription, **personal use only** | Anthropic, through Claude Code |
+| **OpenAI-compatible service** | address, model and optional key (OpenAI, OpenRouter, or Ollama / LM Studio on the PC) | the configured service |
+
+**Test connection** checks that the assistant answers.
+
+### Extra checks
+- If in **Write support request** you mention a site, a web address or an IP (for example *intranet.company.com won't open*), CorbolIp checks it before calling the assistant (DNS resolution and site response, or ping) and passes it the results.
+- With **Claude** or an **OpenAI-compatible service** the assistant can request up to 5 checks per answer by itself: ping, route (traceroute), TCP port, DNS, a site's response, recent network events. They appear in the panel while they run (*» ping 8.8.8.8 → ...*) and *Copy report* lists them at the end of the answer.
+- The local assistant and Claude Code do not choose checks by themselves (Claude Code starts without tools). The local assistant is also a small model, and in tests it claimed to have checked things it had not checked.
+
+### Local assistant
+- Model and llama.cpp are downloaded to `%LOCALAPPDATA%\CorbolIp\ai`, with SHA-256 verification; an interrupted download resumes where it stopped.
+- If **CorbolPad** has already downloaded the local assistant, CorbolIp uses its files without downloading them again (and never deletes them).
+- It starts at the first request (the first time it can take up to a minute) and closes by itself after 5 minutes without requests, freeing 2-4 GB of RAM.
+- **Use the graphics card (GPU)** (on by default) makes it about 3 times faster even with a laptop's integrated graphics. If llama-server closes suddenly, CorbolIp restarts it on the processor and redoes the answer; if it happens often, uncheck it.
+- **Delete downloaded files** frees the space; uninstalling CorbolIp deletes them too.
+
+### Claude Code
+For those who already have Claude Code and a Claude subscription: no API key and no pay-as-you-go costs, requests count toward the subscription limits. CorbolIp runs `claude -p` **without tools** (it cannot read files or run commands), without MCP servers and without saving the session, from an empty folder, and passes it only the diagnostics text (anonymized, if the option is on). The model can be Claude Code's default or opus, sonnet or haiku. The subscription is personal: it is not a solution to roll out to colleagues; for them there is the local assistant.
+
+### Privacy
+With **Hide PC name, domain, user, Wi-Fi network, MAC and public IP** (on by default) that data, and IPv6 addresses, are replaced by placeholders such as `[WIFI]` or `[PUBLIC_IP]` before sending; in the answer the real values are put back only on the PC. API keys are saved in `settings.txt` encrypted for the Windows user (DPAPI): copied to another PC they do not work.
+
+## Event log
+CorbolIp writes to a file the network events it sees: network drops and recoveries, network changes, IP address, gateway, Wi-Fi network or VPN, weak Wi-Fi signal, PC sleep and resume, public IP changes and, **only with ping on**, router or Internet not answering (two lost pings in a row) and when they come back. It generates no extra traffic.
+
+- The file is `%APPDATA%\CorbolIp\events.log` and keeps the last 30 days; **Event log → Open the log** opens it in Notepad.
+- **Event log → Record network events** turns it off or on again.
+- Events of the last 24 hours end up in the diagnostics report and in the data for the AI assistant (without the public IP), so you can tell whether the connection had dropped earlier too.
+
+## The taskbar
+If you pinned CorbolIp from the Start menu, right-clicking its icon shows (only while it is running):
+- **Bring to front**: brings the widget above the windows until you click elsewhere
+- **Always on top (on/off)**
+- **Exit CorbolIp**
+
+If the items are not there, CorbolIp is not running. Clicking the icon starts it or, if it is already running, brings the widget to the front.
+
+## Where the settings are
+`%APPDATA%\CorbolIp\settings.txt`. Deleting the file makes CorbolIp start again with the default settings.

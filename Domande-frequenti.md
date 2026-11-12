@@ -2,29 +2,32 @@
 
 ### Windows dice "Windows ha protetto il PC"
 È SmartScreen: compare perché l'installer **non è firmato digitalmente** (un certificato di firma ha un costo). Clicca **Ulteriori informazioni → Esegui comunque**.
-Puoi verificare che il file sia quello originale confrontando l'hash SHA-256 riportato nelle note della [release](https://github.com/corbolma/AppIP/releases):
+Puoi verificare che il file sia quello originale confrontando l'hash SHA-256 riportato nelle note della [release](https://github.com/corbolma/CorbolIp/releases):
 ```powershell
-Get-FileHash .\AppIP-Setup-X.Y.Z.exe -Algorithm SHA256
+Get-FileHash .\CorbolIp-Setup-X.Y.Z.exe -Algorithm SHA256
 ```
 
 ### Il widget è sparito
-Probabilmente è stato nascosto. Fai **doppio clic** sull'icona "IP" vicino all'orologio, oppure riavvia AppIP dal menu Start: se è già aperta, il widget ricompare.
+Probabilmente è stato nascosto. Fai **doppio clic** sull'icona "IP" vicino all'orologio, oppure riavvia CorbolIp dal menu Start: se è già aperta, il widget ricompare.
 
 ### Non trovo l'icona vicino all'orologio
-Su Windows 11 le icone nuove finiscono sotto la freccia **^**. Trascinala sulla barra, oppure *Impostazioni → Personalizzazione → Barra delle applicazioni → Altre icone della barra delle applicazioni → AppIP*.
+Su Windows 11 le icone nuove finiscono sotto la freccia **^**. Trascinala sulla barra, oppure *Impostazioni → Personalizzazione → Barra delle applicazioni → Altre icone della barra delle applicazioni → CorbolIp*.
 
-### Il tasto destro sull'icona fissata non mostra le voci di AppIP
-- AppIP non è in esecuzione: le voci esistono solo mentre è aperta.
-- Oppure l'icona è stata fissata trascinando l'exe: toglila dalla barra e rifissala da **Start → AppIP → tasto destro → Aggiungi alla barra delle applicazioni**.
+### Il tasto destro sull'icona fissata non mostra le voci di CorbolIp
+- CorbolIp non è in esecuzione: le voci esistono solo mentre è aperta.
+- Oppure l'icona è stata fissata trascinando l'exe: toglila dalla barra e rifissala da **Start → CorbolIp → tasto destro → Aggiungi alla barra delle applicazioni**.
 
 ### L'IP pubblico è "non disponibile"
-AppIP lo chiede a `api.ipify.org`, `icanhazip.com` o `checkip.amazonaws.com`. Se un firewall o un proxy aziendale blocca questi siti, l'IP pubblico non può essere letto. AppIP riprova ogni minuto circa.
+CorbolIp lo chiede a `api.ipify.org`, `icanhazip.com` o `checkip.amazonaws.com`. Se un firewall o un proxy aziendale blocca questi siti, l'IP pubblico non può essere letto. CorbolIp riprova ogni minuto circa.
 
 ### Il Wi-Fi mostra "nome nascosto (attiva Posizione)"
 Da Windows 11 24H2 il nome della rete Wi-Fi è considerato un dato di posizione. Attiva *Impostazioni → Privacy e sicurezza → Posizione* e consenti l'accesso alle app desktop.
 
-### Come aggiorno AppIP?
-Tasto destro → **Aggiornamenti → Controlla ora**. Se c'è una versione nuova, AppIP scarica l'installer dalla pagina [Releases](https://github.com/corbolma/AppIP/releases), controlla che lo SHA-256 sia quello pubblicato nelle note della release e lo avvia: l'installer chiude AppIP, la aggiorna e mantiene le impostazioni. Con **Controlla automaticamente** il controllo avviene una volta al giorno e una notifica ti avvisa: clicca la notifica o la voce *Aggiorna ad AppIP X.Y.Z...* in cima al menu. In alternativa scarica e avvia a mano l'ultima versione: l'installer aggiorna quella presente.
+### Come aggiorno CorbolIp?
+Tasto destro → **Aggiornamenti → Controlla ora**. Se c'è una versione nuova, CorbolIp scarica l'installer dalla pagina [Releases](https://github.com/corbolma/CorbolIp/releases), controlla che lo SHA-256 sia quello pubblicato nelle note della release e lo avvia: l'installer chiude CorbolIp, la aggiorna e mantiene le impostazioni. Con **Controlla automaticamente** il controllo avviene una volta al giorno e una notifica ti avvisa: clicca la notifica o la voce *Aggiorna a CorbolIp X.Y.Z...* in cima al menu. In alternativa scarica e avvia a mano l'ultima versione: l'installer aggiorna quella presente.
+
+### Avevo AppIP: dov'è finita?
+Dalla versione 1.8.0 AppIP si chiama CorbolIp. Aggiornando AppIP si installa CorbolIp, con tutte le impostazioni: vedi [[Passaggio da AppIP a CorbolIp|Installazione#passaggio-da-appip-a-corbolip]].
 
 ### Non vedo l'IPv6 / PUB6 è "non disponibile"
 L'IPv6 si attiva da **Dettagli da mostrare → IPv6**. Se la scheda non ha un indirizzo IPv6 globale (molte reti aziendali usano solo IPv4) la riga IPv6 non compare, e **PUB6** dice *non disponibile*: la tua connessione a Internet non usa IPv6.
@@ -53,7 +56,7 @@ I siti rispondono ma i loro certificati non vengono accettati. Controlla prima c
 ### Vedo schede di rete che non mi interessano
 Tasto destro → **Schede di rete** e togli la spunta. Le schede virtuali sono già nascoste di default.
 
-### AppIP è in inglese (o in italiano) ma voglio l'altra lingua
+### CorbolIp è in inglese (o in italiano) ma voglio l'altra lingua
 Di default segue la lingua di Windows. Tasto destro → **Lingua / Language** e scegli quella che preferisci. Vuoi un'altra lingua? Vedi [[Lingue e traduzioni|Lingue-e-traduzioni]].
 
 ### L'assistente locale dice che non è ancora scaricato
@@ -66,10 +69,10 @@ Sul processore una risposta può richiedere un minuto e mezzo; con **Usa la sche
 Il commento guarda cosa serve alle videochiamate: con jitter sopra 30 ms o upload sotto 3 Mbit/s la navigazione funziona, ma audio e video in Teams o Zoom possono scattare. Prova con il cavo invece del Wi-Fi e ripeti il test in un altro momento.
 
 ### Cosa c'è nel registro eventi?
-Solo quello che AppIP vede già: rete collegata o scollegata, cambi di rete, IP, Wi-Fi e VPN, segnale debole, sospensione del PC e, con il ping attivo, router o Internet che non rispondono. Nessun sito visitato e nessun dato personale oltre ai nomi delle reti. Si apre da **Registro eventi → Apri il registro**.
+Solo quello che CorbolIp vede già: rete collegata o scollegata, cambi di rete, IP, Wi-Fi e VPN, segnale debole, sospensione del PC e, con il ping attivo, router o Internet che non rispondono. Nessun sito visitato e nessun dato personale oltre ai nomi delle reti. Si apre da **Registro eventi → Apri il registro**.
 
 ### Posso usare il mio abbonamento Claude invece di una chiave API?
 Sì, se sul PC c'è Claude Code e hai fatto il login: in **Assistente AI...** scegli **Claude Code**. È pensato per uso personale; se non lo trova, la finestra dice che non è installato.
 
-### AppIP invia dati da qualche parte?
+### CorbolIp invia dati da qualche parte?
 No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*; la diagnosi rete fa ping, una richiesta DNS e due richieste web (`www.msftconnecttest.com` e `www.cloudflare.com`) solo quando la apri. L'assistente AI è spento di default: quello locale lavora sul PC; Claude, Claude Code o un servizio compatibile OpenAI ricevono i risultati della diagnosi, con i dati personali sostituiti da segnaposti, solo quando premi *Spiega* o *Prepara segnalazione*. Nessuna telemetria.

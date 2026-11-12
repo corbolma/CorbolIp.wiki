@@ -44,10 +44,10 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 ## Il menu
 | Voce | Cosa fa |
 |---|---|
-| *AppIP X.Y.Z* | versione in uso |
+| *CorbolIp X.Y.Z* | versione in uso |
 | Mostra widget | mostra o nasconde il widget |
 | Aggiorna | rilegge subito tutte le informazioni |
-| *Aggiorna ad AppIP X.Y.Z...* | compare solo quando c'è una nuova versione |
+| *Aggiorna a CorbolIp X.Y.Z...* | compare solo quando c'è una nuova versione |
 | Copia tutto | copia negli appunti tutti i dati, MAC compresi |
 | Test velocità... | apre la finestra del test di velocità della linea (vedi sotto) |
 | Diagnosi rete... | controlla la connessione e spiega dov'è il problema (vedi sotto) |
@@ -61,8 +61,8 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | Sempre in primo piano | il widget resta sopra a tutte le finestre |
 | Avvia con Windows | avvio automatico all'accesso |
 | Aggiornamenti | *Controlla ora*, oppure *Controlla automaticamente* una volta al giorno (spento di default). Vedi [[Domande frequenti|Domande-frequenti]] |
-| Informazioni su AppIP | versione, autore, licenza MIT e link al progetto su GitHub |
-| Esci | chiude AppIP |
+| Informazioni su CorbolIp | versione, autore, licenza MIT e link al progetto su GitHub |
+| Esci | chiude CorbolIp |
 
 ## Test velocità
 Dal menu **Test velocità...** si apre una finestra che misura la connessione a Internet (ADSL, fibra, 4G...). Il test parte solo quando premi **Avvia** e dura circa 20 secondi; **Interrompi** lo ferma.
@@ -135,37 +135,37 @@ Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu,
 **Prova connessione** controlla che l'assistente risponda.
 
 ### Controlli in più
-- Se in **Prepara segnalazione** citi un sito, un indirizzo web o un IP (ad esempio *non si apre intranet.azienda.it*), AppIP lo controlla prima di chiamare l'assistente (risoluzione DNS e risposta del sito, oppure ping) e gli passa i risultati.
+- Se in **Prepara segnalazione** citi un sito, un indirizzo web o un IP (ad esempio *non si apre intranet.azienda.it*), CorbolIp lo controlla prima di chiamare l'assistente (risoluzione DNS e risposta del sito, oppure ping) e gli passa i risultati.
 - Con **Claude** o un **servizio compatibile OpenAI** l'assistente può chiedere da sé fino a 5 controlli per risposta: ping, percorso (traceroute), porta TCP, DNS, risposta di un sito, eventi di rete recenti. Nel riquadro compaiono mentre li esegue (*» ping 8.8.8.8 → ...*) e *Copia report* li elenca in fondo alla risposta.
 - L'assistente locale e Claude Code non scelgono i controlli da sé (Claude Code parte senza strumenti). L'assistente locale poi è un modello piccolo e nelle prove diceva di aver controllato cose che non aveva controllato.
 
 ### Assistente locale
-- Modello e llama.cpp si scaricano in `%LOCALAPPDATA%\AppIP\ai`, con controllo SHA-256; un download interrotto riprende da dove era arrivato.
-- Se **AppPad** ha già scaricato l'assistente locale, AppIP usa i suoi file senza scaricarli di nuovo (e non li cancella mai).
+- Modello e llama.cpp si scaricano in `%LOCALAPPDATA%\CorbolIp\ai`, con controllo SHA-256; un download interrotto riprende da dove era arrivato.
+- Se **CorbolPad** ha già scaricato l'assistente locale, CorbolIp usa i suoi file senza scaricarli di nuovo (e non li cancella mai).
 - Parte alla prima richiesta (la prima volta può volerci fino a un minuto) e si chiude da solo dopo 5 minuti senza richieste, liberando 2-4 GB di RAM.
-- **Usa la scheda video (GPU)** (attiva di default) lo rende circa 3 volte più veloce anche con la scheda integrata di un portatile. Se llama-server si chiude all'improvviso, AppIP riparte da solo sul processore e rifà la risposta; se succede spesso, togli la spunta.
-- **Elimina i file scaricati da AppIP** libera lo spazio; anche la disinstallazione di AppIP li cancella.
+- **Usa la scheda video (GPU)** (attiva di default) lo rende circa 3 volte più veloce anche con la scheda integrata di un portatile. Se llama-server si chiude all'improvviso, CorbolIp riparte da solo sul processore e rifà la risposta; se succede spesso, togli la spunta.
+- **Elimina i file scaricati da CorbolIp** libera lo spazio; anche la disinstallazione di CorbolIp li cancella.
 
 ### Claude Code
-Per chi ha già Claude Code e un abbonamento Claude: niente chiave API e niente costi a consumo, le richieste rientrano nei limiti dell'abbonamento. AppIP avvia `claude -p` **senza strumenti** (non può leggere file né eseguire comandi), senza server MCP e senza salvare la sessione, da una cartella vuota, e gli passa solo il testo della diagnosi (anonimizzato, se l'opzione è attiva). Il modello può essere quello predefinito di Claude Code oppure opus, sonnet o haiku. L'abbonamento è personale: non è una soluzione da distribuire ai colleghi, per loro c'è l'assistente locale.
+Per chi ha già Claude Code e un abbonamento Claude: niente chiave API e niente costi a consumo, le richieste rientrano nei limiti dell'abbonamento. CorbolIp avvia `claude -p` **senza strumenti** (non può leggere file né eseguire comandi), senza server MCP e senza salvare la sessione, da una cartella vuota, e gli passa solo il testo della diagnosi (anonimizzato, se l'opzione è attiva). Il modello può essere quello predefinito di Claude Code oppure opus, sonnet o haiku. L'abbonamento è personale: non è una soluzione da distribuire ai colleghi, per loro c'è l'assistente locale.
 
 ### Privacy
 Con **Nascondi nome del PC, dominio, utente, rete Wi-Fi, MAC e IP pubblico** (attiva di default) quei dati, e gli indirizzi IPv6, vengono sostituiti da segnaposti come `[WIFI]` o `[PUBLIC_IP]` prima dell'invio; nella risposta i valori veri vengono rimessi solo sul PC. Le chiavi API sono salvate in `settings.txt` cifrate per l'utente Windows (DPAPI): copiate su un altro PC non funzionano.
 
 ## Registro eventi
-AppIP annota in un file gli eventi di rete che vede: cadute e ritorno della rete, cambi di rete, indirizzo IP, gateway, rete Wi-Fi o VPN, segnale Wi-Fi debole, sospensione e ripresa del PC, IP pubblico cambiato e, **solo con il ping attivo**, router o Internet che non rispondono (due ping persi di fila) e quando tornano. Non genera traffico in più.
+CorbolIp annota in un file gli eventi di rete che vede: cadute e ritorno della rete, cambi di rete, indirizzo IP, gateway, rete Wi-Fi o VPN, segnale Wi-Fi debole, sospensione e ripresa del PC, IP pubblico cambiato e, **solo con il ping attivo**, router o Internet che non rispondono (due ping persi di fila) e quando tornano. Non genera traffico in più.
 
-- Il file è `%APPDATA%\AppIP\events.log` e tiene gli ultimi 30 giorni; **Registro eventi → Apri il registro** lo apre nel Blocco note.
+- Il file è `%APPDATA%\CorbolIp\events.log` e tiene gli ultimi 30 giorni; **Registro eventi → Apri il registro** lo apre nel Blocco note.
 - **Registro eventi → Registra gli eventi di rete** lo spegne o lo riaccende.
 - Gli eventi delle ultime 24 ore finiscono nel report della diagnosi e nei dati per l'assistente AI (senza l'IP pubblico), così si capisce se la connessione è caduta anche prima.
 
 ## La barra delle applicazioni
-Se hai fissato AppIP dal menu Start, il tasto destro sulla sua icona mostra (solo mentre è in esecuzione):
+Se hai fissato CorbolIp dal menu Start, il tasto destro sulla sua icona mostra (solo mentre è in esecuzione):
 - **Mostra in primo piano**: porta il widget sopra le finestre finché non clicchi altrove
 - **Sempre in primo piano (sì/no)**
-- **Esci da AppIP**
+- **Esci da CorbolIp**
 
-Se le voci non ci sono, AppIP non è in esecuzione. Un clic sull'icona la avvia, oppure, se è già aperta, porta il widget in primo piano.
+Se le voci non ci sono, CorbolIp non è in esecuzione. Un clic sull'icona la avvia, oppure, se è già aperta, porta il widget in primo piano.
 
 ## Dove sono le impostazioni
-`%APPDATA%\AppIP\settings.txt`. Cancellando il file AppIP riparte con le impostazioni predefinite.
+`%APPDATA%\CorbolIp\settings.txt`. Cancellando il file CorbolIp riparte con le impostazioni predefinite.
