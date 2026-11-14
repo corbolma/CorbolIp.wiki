@@ -51,8 +51,9 @@ On Windows 11 the icon may end up under the **^** arrow: drag it onto the taskba
 | Copy all | copies all data to the clipboard, MAC addresses included |
 | Speed test... | opens the line speed test window (see below) |
 | Network diagnostics... | checks the connection and explains where the problem is (see below) |
+| Network history... | graph and events of the last days, to understand what happened to the connection (from 1.9.0, see below) |
 | AI assistant... | turns on and sets up the assistant that explains the diagnostics and writes support requests (see below) |
-| Event log | *Record network events* (on by default) and *Open the log* (see below) |
+| Event log | *Record network events*, *Learn the usual quality of networks*, *Notify when the network is worse than usual* (all on by default) and *Open the log* (see below) |
 | Network adapters | choose which adapters to show; *Hide virtual adapters* (Hyper-V, WSL, VMware, VirtualBox, Docker, Bluetooth) is on by default |
 | Details to show | IPv6, MAC address, DHCP or static, Wi-Fi details (see above) |
 | Appearance | automatic/dark/light theme, opacity, compact mode |
@@ -116,12 +117,14 @@ Below the checks there is the **conclusion**, for example *No problems found*, *
 - Many routers and company networks block ping: if ping does not answer but browsing works, the row turns gray and is not counted as a problem.
 - The diagnostics look at the main network adapter even if you hid it from the widget.
 - The report contains the PC name, IP and MAC addresses: send it only to whoever needs to help you.
-- The report also contains the network events of the last 24 hours (see *Event log*).
+- The report also contains the network events of the last 24 hours (see *Event log*) and, from 1.9.0, the quality history: the usual values of the network in use and a summary of the last 7 days (see *Network history*). This way support sees at once whether the problem is new or keeps coming back.
 
 ## AI assistant
-Optional and **off by default**. Turn it on from **AI assistant...** in the menu, by checking *Use the AI assistant in network diagnostics*. From then on the Network diagnostics window shows:
-- **Explain**: the assistant reads the results and explains in plain words what they mean and what to do;
-- **Write support request**: asks (optionally) to describe the problem in your own words and writes a text for support. **Copy report** copies it together with all the technical data;
+Optional and **off by default**. Turn it on from **AI assistant...** in the menu, by checking *Use the AI assistant in network diagnostics*. From then on the Network diagnostics window (and, from 1.9.0, Network history) shows:
+- **Explain**: the assistant reads the results and explains in plain words what they mean and what to do (in Network history the button is called **What happened?**);
+- **Write support request**: writes a text for support. You can type the description of the problem in the question box; if it is empty and you have not asked anything yet, the window asks for it (optional). **Copy report** copies the request together with all the technical data;
+- the **Ask** box: ask a question in your own words, for example *why does Teams freeze?* or *is the problem the Wi-Fi or the provider?*. Enter sends the question, Shift+Enter starts a new line. The conversation goes on: Explain, Write support request and the questions take into account what has already been said;
+- **New conversation**: starts over (a new diagnosis does it too);
 - **What is sent**: shows the exact text the assistant receives.
 
 ### Which assistant
@@ -135,7 +138,7 @@ Optional and **off by default**. Turn it on from **AI assistant...** in the menu
 **Test connection** checks that the assistant answers.
 
 ### Extra checks
-- If in **Write support request** you mention a site, a web address or an IP (for example *intranet.company.com won't open*), CorbolIp checks it before calling the assistant (DNS resolution and site response, or ping) and passes it the results.
+- If in a question or in **Write support request** you mention a site, a web address or an IP (for example *intranet.company.com won't open*), CorbolIp checks it before calling the assistant (DNS resolution and site response, or ping) and passes it the results.
 - With **Claude** or an **OpenAI-compatible service** the assistant can request up to 5 checks per answer by itself: ping, route (traceroute), TCP port, DNS, a site's response, recent network events. They appear in the panel while they run (*» ping 8.8.8.8 → ...*) and *Copy report* lists them at the end of the answer.
 - The local assistant and Claude Code do not choose checks by themselves (Claude Code starts without tools). The local assistant is also a small model, and in tests it claimed to have checked things it had not checked.
 
@@ -158,6 +161,32 @@ CorbolIp writes to a file the network events it sees: network drops and recoveri
 - The file is `%APPDATA%\CorbolIp\events.log` and keeps the last 30 days; **Event log → Open the log** opens it in Notepad.
 - **Event log → Record network events** turns it off or on again.
 - Events of the last 24 hours end up in the diagnostics report and in the data for the AI assistant (without the public IP), so you can tell whether the connection had dropped earlier too.
+- From 1.9.0 the log also records when the network is **worse than usual** and when it is **back to normal** (see *Network history*).
+
+## Network history
+*From version 1.9.0.* It answers questions like *"this morning at 10 Teams kept freezing: what happened?"* or *"has my home network got worse?"*. Open it from **Network history...** in the menu, or by clicking the *network worse than usual* notification.
+
+- **Period**: last 24 hours, today, yesterday, last 7 or 30 days.
+- **Graph**: Internet ping (or router ping), Wi-Fi signal and events. Red marks under the ping line are lost pings; event marks are red for drops, orange for *worse than usual*, green for back to normal. Hover over the graph to read the values of that moment.
+- **Events**: the list for the period, newest first. Clicking an event marks its time on the graph.
+- At the top, a summary per network (ping, lost pings, router, signal, average speed) and the count of drops and worse-than-usual episodes.
+- With the AI assistant on: **What happened?** summarizes the period, the **Ask** box answers questions about a precise time, **Write support request** writes the text for support with the history of the problem (since when, on which network, at what time).
+- **Copy report** copies the history of the period, with the support request on top if there is one.
+
+### How it learns the usual network
+- Every 5 minutes CorbolIp saves the values of the network in use: router and Internet ping, lost pings, Wi-Fi signal, average speed. It only uses what the widget already measures: **no extra traffic**, and opening the window only reads files on the PC.
+- Each network has its own usual values, computed over the last 14 days: Wi-Fi is recognized by name, cable by adapter and router. At least 2 hours of data are needed before comparing.
+- **Latency is measured only with ping on** (**Ping** menu, off by default). With ping off the history sees Wi-Fi signal, drops and speed, but cannot notice a slow line or lost packets: for the full history ping every 60 seconds is enough, about 200 bytes per minute.
+
+### Notifications
+When the network is much worse than usual for 10 minutes (for example Internet ping 185 ms instead of 15, lost pings, Wi-Fi signal collapsed) CorbolIp writes it in the event log and shows a notification next to the clock, at most one every 2 hours per network. A single spike is not enough. When the network is back to normal it is recorded in the log.
+
+### Turning it off
+From the **Event log** menu:
+- **Learn the usual quality of networks** turns recording off (and the notifications with it);
+- **Notify when the network is worse than usual** turns off only the notification: data is still saved and anomalies stay in the log.
+
+The file is `%APPDATA%\CorbolIp\quality.log` and keeps the last 30 days.
 
 ## The taskbar
 If you pinned CorbolIp from the Start menu, right-clicking its icon shows (only while it is running):

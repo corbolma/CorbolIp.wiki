@@ -51,8 +51,9 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | Copia tutto | copia negli appunti tutti i dati, MAC compresi |
 | Test velocità... | apre la finestra del test di velocità della linea (vedi sotto) |
 | Diagnosi rete... | controlla la connessione e spiega dov'è il problema (vedi sotto) |
+| Storico rete... | grafico ed eventi degli ultimi giorni, per capire cosa è successo alla connessione (dalla 1.9.0, vedi sotto) |
 | Assistente AI... | attiva e configura l'assistente che spiega la diagnosi e scrive le segnalazioni (vedi sotto) |
-| Registro eventi | *Registra gli eventi di rete* (acceso di default) e *Apri il registro* (vedi sotto) |
+| Registro eventi | *Registra gli eventi di rete*, *Impara la qualità normale delle reti*, *Avvisa se la rete è peggio del solito* (tutti accesi di default) e *Apri il registro* (vedi sotto) |
 | Schede di rete | scegli quali schede mostrare; *Nascondi schede virtuali* (Hyper-V, WSL, VMware, VirtualBox, Docker, Bluetooth) è attivo di default |
 | Dettagli da mostrare | IPv6, indirizzo MAC, DHCP o statico, dettagli Wi-Fi (vedi sopra) |
 | Aspetto | tema automatico/scuro/chiaro, opacità, modalità compatta |
@@ -116,12 +117,14 @@ Sotto i controlli c'è la **conclusione**, ad esempio *Nessun problema trovato*,
 - Molti router e reti aziendali bloccano il ping: se il ping non risponde ma la navigazione funziona, la riga diventa grigia e non viene considerata un problema.
 - La diagnosi guarda la scheda di rete principale anche se l'hai nascosta dal widget.
 - Il report contiene nome del PC, indirizzi IP e MAC: mandalo solo a chi deve aiutarti.
-- Il report contiene anche gli eventi di rete delle ultime 24 ore (vedi *Registro eventi*).
+- Il report contiene anche gli eventi di rete delle ultime 24 ore (vedi *Registro eventi*) e, dalla 1.9.0, lo storico della qualità: i valori normali della rete in uso e un riassunto degli ultimi 7 giorni (vedi *Storico rete*). Così l'assistenza vede subito se il problema è nuovo o ricapita.
 
 ## Assistente AI
-Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu, con la spunta *Usa l'assistente AI nella diagnosi rete*. Da quel momento nella finestra Diagnosi rete compaiono:
-- **Spiega**: l'assistente legge i risultati e spiega in parole semplici cosa significano e cosa fare;
-- **Prepara segnalazione**: chiede (facoltativo) di descrivere il problema con parole tue e scrive un testo per l'assistenza. **Copia report** lo copia insieme a tutti i dati tecnici;
+Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu, con la spunta *Usa l'assistente AI nella diagnosi rete*. Da quel momento nella finestra Diagnosi rete (e, dalla 1.9.0, in Storico rete) compaiono:
+- **Spiega**: l'assistente legge i risultati e spiega in parole semplici cosa significano e cosa fare (in Storico rete il pulsante si chiama **Cosa è successo?**);
+- **Prepara segnalazione**: scrive un testo per l'assistenza. La descrizione del problema si può scrivere nella casella delle domande; se manca e non hai ancora chiesto niente, la finestra la chiede (facoltativa). **Copia report** copia la segnalazione insieme a tutti i dati tecnici;
+- la casella **Chiedi**: fai una domanda con parole tue, ad esempio *perché Teams si blocca?* o *il problema è il Wi-Fi o il provider?*. Invio manda la domanda, Maiusc+Invio va a capo. La conversazione continua: Spiega, Prepara segnalazione e le domande tengono conto di quello che è già stato detto;
+- **Nuova conversazione**: riparte da zero (lo fa anche una nuova diagnosi);
 - **Cosa viene inviato**: mostra il testo esatto che riceve l'assistente.
 
 ### Quale assistente
@@ -135,7 +138,7 @@ Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu,
 **Prova connessione** controlla che l'assistente risponda.
 
 ### Controlli in più
-- Se in **Prepara segnalazione** citi un sito, un indirizzo web o un IP (ad esempio *non si apre intranet.azienda.it*), CorbolIp lo controlla prima di chiamare l'assistente (risoluzione DNS e risposta del sito, oppure ping) e gli passa i risultati.
+- Se in una domanda o in **Prepara segnalazione** citi un sito, un indirizzo web o un IP (ad esempio *non si apre intranet.azienda.it*), CorbolIp lo controlla prima di chiamare l'assistente (risoluzione DNS e risposta del sito, oppure ping) e gli passa i risultati.
 - Con **Claude** o un **servizio compatibile OpenAI** l'assistente può chiedere da sé fino a 5 controlli per risposta: ping, percorso (traceroute), porta TCP, DNS, risposta di un sito, eventi di rete recenti. Nel riquadro compaiono mentre li esegue (*» ping 8.8.8.8 → ...*) e *Copia report* li elenca in fondo alla risposta.
 - L'assistente locale e Claude Code non scelgono i controlli da sé (Claude Code parte senza strumenti). L'assistente locale poi è un modello piccolo e nelle prove diceva di aver controllato cose che non aveva controllato.
 
@@ -158,6 +161,32 @@ CorbolIp annota in un file gli eventi di rete che vede: cadute e ritorno della r
 - Il file è `%APPDATA%\CorbolIp\events.log` e tiene gli ultimi 30 giorni; **Registro eventi → Apri il registro** lo apre nel Blocco note.
 - **Registro eventi → Registra gli eventi di rete** lo spegne o lo riaccende.
 - Gli eventi delle ultime 24 ore finiscono nel report della diagnosi e nei dati per l'assistente AI (senza l'IP pubblico), così si capisce se la connessione è caduta anche prima.
+- Dalla 1.9.0 il registro annota anche quando la rete è **peggio del solito** e quando torna **nella norma** (vedi *Storico rete*).
+
+## Storico rete
+*Dalla versione 1.9.0.* Serve a rispondere a domande come *"stamattina alle 10 Teams si bloccava: cosa è successo?"* o *"la rete di casa è peggiorata?"*. Si apre dal menu **Storico rete...** oppure cliccando l'avviso *rete peggio del solito*.
+
+- **Periodo**: ultime 24 ore, oggi, ieri, ultimi 7 o 30 giorni.
+- **Grafico**: ping verso Internet (o verso il router), segnale Wi-Fi ed eventi. I tratti rossi sotto la linea del ping sono ping persi; le tacche degli eventi sono rosse per le cadute, arancioni per *peggio del solito*, verdi per il ritorno alla norma. Passando il mouse sul grafico si leggono i valori di quel momento.
+- **Eventi**: l'elenco del periodo, dal più recente. Cliccando un evento il grafico ne segna l'ora.
+- In alto, un riassunto per rete (ping, ping persi, router, segnale, velocità media) e il conto di cadute ed episodi peggiori del solito.
+- Con l'assistente AI attivo: **Cosa è successo?** riassume il periodo, la casella **Chiedi** risponde a domande su un'ora precisa, **Prepara segnalazione** scrive il testo per l'assistenza con la storia del problema (da quando succede, su quale rete, a che ora).
+- **Copia report** copia lo storico del periodo, con la segnalazione in cima se c'è.
+
+### Come impara la rete normale
+- Ogni 5 minuti CorbolIp salva i valori della rete in uso: ping al router e a Internet, ping persi, segnale Wi-Fi, velocità media. Usa solo quello che il widget misura già: **non genera traffico in più**, e aprire la finestra legge solo i file sul PC.
+- Ogni rete ha i suoi valori normali, calcolati sugli ultimi 14 giorni: il Wi-Fi si riconosce dal nome, il cavo dalla scheda e dal router. Servono almeno 2 ore di dati prima dei confronti.
+- **La latenza si misura solo con il ping acceso** (menu **Ping**, spento di default). Con il ping spento lo storico vede segnale Wi-Fi, cadute e velocità, ma non si accorge di una linea lenta o di pacchetti persi: per lo storico completo basta il ping ogni 60 secondi, circa 200 byte al minuto.
+
+### Avvisi
+Quando per 10 minuti la rete è molto peggio del solito (ad esempio ping a Internet 185 ms invece di 15, ping persi, segnale Wi-Fi crollato) CorbolIp lo scrive nel registro eventi e mostra una notifica vicino all'orologio, al massimo una ogni 2 ore per rete. Un picco isolato non basta. Quando la rete torna normale lo annota nel registro.
+
+### Spegnere
+Dal menu **Registro eventi**:
+- **Impara la qualità normale delle reti** spegne la registrazione (e quindi anche gli avvisi);
+- **Avvisa se la rete è peggio del solito** spegne solo la notifica: i dati si salvano e le anomalie restano nel registro.
+
+Il file è `%APPDATA%\CorbolIp\quality.log` e tiene gli ultimi 30 giorni.
 
 ## La barra delle applicazioni
 Se hai fissato CorbolIp dal menu Start, il tasto destro sulla sua icona mostra (solo mentre è in esecuzione):

@@ -71,8 +71,14 @@ Il commento guarda cosa serve alle videochiamate: con jitter sopra 30 ms o uploa
 ### Cosa c'è nel registro eventi?
 Solo quello che CorbolIp vede già: rete collegata o scollegata, cambi di rete, IP, Wi-Fi e VPN, segnale debole, sospensione del PC e, con il ping attivo, router o Internet che non rispondono. Nessun sito visitato e nessun dato personale oltre ai nomi delle reti. Si apre da **Registro eventi → Apri il registro**.
 
+### Lo storico dice "latenza non misurata (ping spento)"
+La latenza si misura solo con il ping acceso, che è spento di default per non generare traffico. Attivalo dal menu **Ping** (ogni 60 secondi basta): da quel momento lo storico registra anche il ping verso router e Internet e, dopo un paio d'ore, può accorgersi quando la linea è più lenta del solito.
+
+### Ho ricevuto l'avviso "rete peggio del solito"
+Per almeno 10 minuti la rete è andata molto peggio dei suoi valori normali (ping più alto, ping persi o segnale Wi-Fi molto più debole). Clicca l'avviso per aprire **Storico rete** e vedere cosa è cambiato; se non ti interessa, spegni **Registro eventi → Avvisa se la rete è peggio del solito**.
+
 ### Posso usare il mio abbonamento Claude invece di una chiave API?
 Sì, se sul PC c'è Claude Code e hai fatto il login: in **Assistente AI...** scegli **Claude Code**. È pensato per uso personale; se non lo trova, la finestra dice che non è installato.
 
 ### CorbolIp invia dati da qualche parte?
-No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*; la diagnosi rete fa ping, una richiesta DNS e due richieste web (`www.msftconnecttest.com` e `www.cloudflare.com`) solo quando la apri. L'assistente AI è spento di default: quello locale lavora sul PC; Claude, Claude Code o un servizio compatibile OpenAI ricevono i risultati della diagnosi, con i dati personali sostituiti da segnaposti, solo quando premi *Spiega* o *Prepara segnalazione*. Nessuna telemetria.
+No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*; la diagnosi rete fa ping, una richiesta DNS e due richieste web (`www.msftconnecttest.com` e `www.cloudflare.com`) solo quando la apri. Lo storico della rete non genera traffico: salva su file quello che il widget misura già. L'assistente AI è spento di default: quello locale lavora sul PC; Claude, Claude Code o un servizio compatibile OpenAI ricevono i risultati della diagnosi o lo storico, con i dati personali sostituiti da segnaposti, solo quando premi *Spiega*, *Cosa è successo?*, *Prepara segnalazione* o *Chiedi*. Nessuna telemetria.

@@ -17,6 +17,7 @@
 - network diagnostics: finds where the problem is when the Internet is down and prepares the report for support
 - AI assistant (optional): explains the diagnostics and writes the support request, also with a local model on the PC
 - log of network events (drops, network changes, VPN) for the last 30 days
+- network history: learns the usual values of each network, notifies when it is worse than usual and helps understand what happened at a given time (from 1.9.0)
 - update check from GitHub (optional)
 
 Interface in **English and Italian**; more languages can be added with a text file.

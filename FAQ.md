@@ -71,8 +71,14 @@ The comment looks at what video calls need: with jitter above 30 ms or upload be
 ### What is in the event log?
 Only what CorbolIp already sees: network connected or disconnected, network, IP, Wi-Fi and VPN changes, weak signal, PC sleep and, with ping on, router or Internet not answering. No visited sites and no personal data other than network names. Open it from **Event log → Open the log**.
 
+### The history says "latency not measured (ping was off)"
+Latency is measured only with ping on, which is off by default so as not to generate traffic. Turn it on from the **Ping** menu (every 60 seconds is enough): from then on the history also records router and Internet ping and, after a couple of hours, can notice when the line is slower than usual.
+
+### I got the "network worse than usual" notification
+For at least 10 minutes the network was much worse than its usual values (higher ping, lost pings or a much weaker Wi-Fi signal). Click the notification to open **Network history** and see what changed; if you don't need it, turn off **Event log → Notify when the network is worse than usual**.
+
 ### Can I use my Claude subscription instead of an API key?
 Yes, if Claude Code is on the PC and you are signed in: in **AI assistant...** choose **Claude Code**. It is meant for personal use; if it is not found, the window says it is not installed.
 
 ### Does CorbolIp send data anywhere?
-No. The only connections are reading the public IP and, only if you turn them on: ping to `1.1.1.1` / `8.8.8.8` and the router, the public IPv6 (`api6.ipify.org`) and the update check (`api.github.com`). The speed test contacts `speed.cloudflare.com` (or the server you set) only when you press *Start*; network diagnostics runs pings, one DNS query and two web requests (`www.msftconnecttest.com` and `www.cloudflare.com`) only when you open it. The AI assistant is off by default: the local one works on the PC; Claude, Claude Code or an OpenAI-compatible service receive the diagnostics results, with personal data replaced by placeholders, only when you press *Explain* or *Write support request*. No telemetry.
+No. The only connections are reading the public IP and, only if you turn them on: ping to `1.1.1.1` / `8.8.8.8` and the router, the public IPv6 (`api6.ipify.org`) and the update check (`api.github.com`). The speed test contacts `speed.cloudflare.com` (or the server you set) only when you press *Start*; network diagnostics runs pings, one DNS query and two web requests (`www.msftconnecttest.com` and `www.cloudflare.com`) only when you open it. The network history generates no traffic: it saves to a file what the widget already measures. The AI assistant is off by default: the local one works on the PC; Claude, Claude Code or an OpenAI-compatible service receive the diagnostics results or the history, with personal data replaced by placeholders, only when you press *Explain*, *What happened?*, *Write support request* or *Ask*. No telemetry.
