@@ -62,8 +62,15 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | Sempre in primo piano | il widget resta sopra a tutte le finestre |
 | Avvia con Windows | avvio automatico all'accesso |
 | Aggiornamenti | *Controlla ora*, oppure *Controlla automaticamente* una volta al giorno (spento di default). Vedi [[Domande frequenti|Domande-frequenti]] |
+| Guida | apre questa guida (in italiano, oppure in inglese con le altre lingue) |
+| Benvenuto... | riapre la presentazione del primo avvio (vedi sotto) |
 | Informazioni su CorbolIp | versione, autore, licenza MIT e link al progetto su GitHub |
 | Esci | chiude CorbolIp |
+
+### Presentazione e guida
+*Dalla versione 1.10.0.* Al primo avvio compare una presentazione in 4 schede: il widget, il menu col tasto destro, *Internet non va?* (la diagnosi) e *Cosa è successo?* (lo storico, con un pulsante per accendere il ping ogni 60 secondi, solo se lo premi). Si scorre con **Avanti** / **Indietro** o con le frecce, **Salta** o Esc la chiudono; compare una volta sola e si riapre da **Benvenuto...** nel menu.
+
+Nelle finestre Diagnosi rete, Storico rete, Test velocità e Assistente AI il pulsante **?** (o il tasto **F1**) apre la sezione di questa guida che parla di quella finestra.
 
 ## Test velocità
 Dal menu **Test velocità...** si apre una finestra che misura la connessione a Internet (ADSL, fibra, 4G...). Il test parte solo quando premi **Avvia** e dura circa 20 secondi; **Interrompi** lo ferma.

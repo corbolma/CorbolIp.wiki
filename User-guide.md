@@ -62,8 +62,15 @@ On Windows 11 the icon may end up under the **^** arrow: drag it onto the taskba
 | Always on top | the widget stays above all windows |
 | Start with Windows | starts automatically when you sign in |
 | Updates | *Check now*, or *Check automatically (once a day)* (off by default). See [[FAQ]] |
+| Help | opens this guide (in Italian when the app is in Italian, otherwise in English) |
+| Welcome tour... | reopens the first-start tour (see below) |
 | About CorbolIp | version, author, MIT license and link to the project on GitHub |
 | Exit | closes CorbolIp |
+
+### Welcome tour and help
+*From version 1.10.0.* On first start a 4-page tour appears: the widget, the right-click menu, *The Internet is down?* (diagnostics) and *What happened?* (the history, with a button to turn on ping every 60 seconds, only if you press it). Move with **Next** / **Back** or the arrow keys, **Skip** or Esc closes it; it appears only once and can be reopened from **Welcome tour...** in the menu.
+
+In the Network diagnostics, Network history, Speed test and AI assistant windows the **?** button (or the **F1** key) opens the section of this guide about that window.
 
 ## Speed test
 **Speed test...** in the menu opens a window that measures the Internet connection (ADSL, fiber, 4G...). The test starts only when you press **Start** and takes about 20 seconds; **Stop** stops it.
