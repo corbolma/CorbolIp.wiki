@@ -159,6 +159,14 @@ Optional and **off by default**. Turn it on from **AI assistant...** in the menu
 ### Claude Code
 For those who already have Claude Code and a Claude subscription: no API key and no pay-as-you-go costs, requests count toward the subscription limits. CorbolIp runs `claude -p` **without tools** (it cannot read files or run commands), without MCP servers and without saving the session, from an empty folder, and passes it only the diagnostics text (anonymized, if the option is on). The model can be Claude Code's default or opus, sonnet or haiku. The subscription is personal: it is not a solution to roll out to colleagues; for them there is the local assistant.
 
+#### Several Claude Code accounts
+If you have two subscriptions on two different accounts, the **Account** row below the model chooses which login Claude Code runs with in CorbolIp (since version 1.11.0):
+- **Default**: the account you logged in with in Claude Code, the same as in the terminal;
+- **Add...**: type a name (e.g. `work`); CorbolIp creates the folder `%USERPROFILE%\.claude-work` and opens Claude Code in a window: log in with the other account and close the window. When you reopen the list the email appears;
+- **Log in again...**: reopens Claude Code on the chosen account to log in again or switch user (type `/login`). If the browser signs in with the wrong account, sign out of claude.ai or open the link in a private window.
+
+Each account is a Claude Code configuration folder (`CLAUDE_CONFIG_DIR` variable, set only for CorbolIp's `claude -p`): the folders are shared with the other Corbol apps and each app remembers its own choice. The email of the account in use is shown in the *Account* menu and in the line "Claude Code · email is writing..."; if you are not logged in it says "not logged in". The email is not sent to the assistant.
+
 ### Privacy
 With **Hide PC name, domain, user, Wi-Fi network, MAC and public IP** (on by default) that data, and IPv6 addresses, are replaced by placeholders such as `[WIFI]` or `[PUBLIC_IP]` before sending; in the answer the real values are put back only on the PC. API keys are saved in `settings.txt` encrypted for the Windows user (DPAPI): copied to another PC they do not work.
 

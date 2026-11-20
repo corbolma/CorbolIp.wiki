@@ -159,6 +159,14 @@ Facoltativo e **spento di default**. Si attiva da **Assistente AI...** nel menu,
 ### Claude Code
 Per chi ha già Claude Code e un abbonamento Claude: niente chiave API e niente costi a consumo, le richieste rientrano nei limiti dell'abbonamento. CorbolIp avvia `claude -p` **senza strumenti** (non può leggere file né eseguire comandi), senza server MCP e senza salvare la sessione, da una cartella vuota, e gli passa solo il testo della diagnosi (anonimizzato, se l'opzione è attiva). Il modello può essere quello predefinito di Claude Code oppure opus, sonnet o haiku. L'abbonamento è personale: non è una soluzione da distribuire ai colleghi, per loro c'è l'assistente locale.
 
+#### Più account Claude Code
+Se hai due abbonamenti con due utenze diverse, la riga **Account** sotto il modello sceglie con quale login gira Claude Code in CorbolIp (dalla versione 1.11.0):
+- **Predefinito**: l'account con cui hai fatto il login in Claude Code, lo stesso del terminale;
+- **Aggiungi...**: scrivi un nome (es. `lavoro`); CorbolIp crea la cartella `%USERPROFILE%\.claude-lavoro` e apre Claude Code in una finestra: fai il login con l'altra utenza e chiudi la finestra. Riaprendo l'elenco compare l'email;
+- **Accedi di nuovo...**: riapre Claude Code sull'account scelto per rifare il login o cambiare utenza (scrivi `/login`). Se il browser entra con l'account sbagliato, esci da claude.ai o apri il link in una finestra in incognito.
+
+Ogni account è una cartella di configurazione di Claude Code (variabile `CLAUDE_CONFIG_DIR`, impostata solo per il `claude -p` di CorbolIp): le cartelle sono condivise con le altre app Corbol e ogni app ricorda la sua scelta. L'email dell'account in uso si vede nel menu *Account* e nella riga "Claude Code · email sta scrivendo..."; se il login non è fatto c'è scritto "login non fatto". L'email non viene mandata all'assistente.
+
 ### Privacy
 Con **Nascondi nome del PC, dominio, utente, rete Wi-Fi, MAC e IP pubblico** (attiva di default) quei dati, e gli indirizzi IPv6, vengono sostituiti da segnaposti come `[WIFI]` o `[PUBLIC_IP]` prima dell'invio; nella risposta i valori veri vengono rimessi solo sul PC. Le chiavi API sono salvate in `settings.txt` cifrate per l'utente Windows (DPAPI): copiate su un altro PC non funzionano.
 

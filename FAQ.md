@@ -80,5 +80,8 @@ For at least 10 minutes the network was much worse than its usual values (higher
 ### Can I use my Claude subscription instead of an API key?
 Yes, if Claude Code is on the PC and you are signed in: in **AI assistant...** choose **Claude Code**. It is meant for personal use; if it is not found, the window says it is not installed.
 
+### I have two Claude subscriptions on different accounts: can I choose which one to use?
+Yes: in **AI assistant...**, under Claude Code, the **Account** row chooses the login. *Add...* creates a second account and opens Claude Code to log in; *Log in again...* redoes the login of the chosen account. The email of the account in use is shown in the list. See [[User guide|User-guide#several-claude-code-accounts]].
+
 ### Does CorbolIp send data anywhere?
 No. The only connections are reading the public IP and, only if you turn them on: ping to `1.1.1.1` / `8.8.8.8` and the router, the public IPv6 (`api6.ipify.org`) and the update check (`api.github.com`). The speed test contacts `speed.cloudflare.com` (or the server you set) only when you press *Start*; network diagnostics runs pings, one DNS query and two web requests (`www.msftconnecttest.com` and `www.cloudflare.com`) only when you open it. The network history generates no traffic: it saves to a file what the widget already measures. The AI assistant is off by default: the local one works on the PC; Claude, Claude Code or an OpenAI-compatible service receive the diagnostics results or the history, with personal data replaced by placeholders, only when you press *Explain*, *What happened?*, *Write support request* or *Ask*. No telemetry.

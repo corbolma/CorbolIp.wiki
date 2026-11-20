@@ -80,5 +80,8 @@ Per almeno 10 minuti la rete è andata molto peggio dei suoi valori normali (pin
 ### Posso usare il mio abbonamento Claude invece di una chiave API?
 Sì, se sul PC c'è Claude Code e hai fatto il login: in **Assistente AI...** scegli **Claude Code**. È pensato per uso personale; se non lo trova, la finestra dice che non è installato.
 
+### Ho due abbonamenti Claude con utenze diverse: posso scegliere quale usare?
+Sì: in **Assistente AI...**, sotto Claude Code, la riga **Account** sceglie il login. *Aggiungi...* crea un secondo account e apre Claude Code per il login; *Accedi di nuovo...* rifà il login dell'account scelto. L'email dell'account in uso si vede nell'elenco. Vedi [[Guida utente|Guida-utente#più-account-claude-code]].
+
 ### CorbolIp invia dati da qualche parte?
 No. Le uniche connessioni sono la lettura dell'IP pubblico e, solo se le attivi tu: il ping verso `1.1.1.1` / `8.8.8.8` e il router, l'IP pubblico IPv6 (`api6.ipify.org`) e il controllo degli aggiornamenti (`api.github.com`). Il test velocità contatta `speed.cloudflare.com` (o il server che indichi) solo quando premi *Avvia*; la diagnosi rete fa ping, una richiesta DNS e due richieste web (`www.msftconnecttest.com` e `www.cloudflare.com`) solo quando la apri. Lo storico della rete non genera traffico: salva su file quello che il widget misura già. L'assistente AI è spento di default: quello locale lavora sul PC; Claude, Claude Code o un servizio compatibile OpenAI ricevono i risultati della diagnosi o lo storico, con i dati personali sostituiti da segnaposti, solo quando premi *Spiega*, *Cosa è successo?*, *Prepara segnalazione* o *Chiedi*. Nessuna telemetria.
