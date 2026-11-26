@@ -3,6 +3,7 @@
 **Italiano**
 - [Installazione](Installazione)
 - [Guida utente](Guida-utente)
+- [App Corbol](App-Corbol)
 - [Domande frequenti](Domande-frequenti)
 - [Distribuzione aziendale](Distribuzione-aziendale)
 - [Lingue e traduzioni](Lingue-e-traduzioni)
@@ -11,6 +12,7 @@
 **[English](English)**
 - [Installation](Installation)
 - [User guide](User-guide)
+- [Corbol apps](Corbol-apps)
 - [FAQ](FAQ)
 - [Enterprise deployment](Enterprise-deployment)
 - [Languages and translations](Languages-and-translations)
