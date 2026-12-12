@@ -18,6 +18,7 @@
 - AI assistant (optional): explains the diagnostics and writes the support request, also with a local model on the PC
 - log of network events (drops, network changes, VPN) for the last 30 days
 - network history: learns the usual values of each network, notifies when it is worse than usual and helps understand what happened at a given time (from 1.9.0)
+- network devices: who is on the local network (PCs, printers, phones, TVs), with new devices highlighted and an optional notification (from 1.16.0)
 - update check from GitHub (optional)
 
 Interface in **English and Italian**; more languages can be added with a text file.

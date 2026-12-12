@@ -51,6 +51,7 @@ On Windows 11 the icon may end up under the **^** arrow: drag it onto the taskba
 | Copy all | copies all data to the clipboard, MAC addresses included |
 | Speed test... | opens the line speed test window (see below) |
 | Network diagnostics... | checks the connection and explains where the problem is (see below) |
+| Network devices... | who is on the local network: PCs, printers, phones, TVs... (from 1.16.0, see below) |
 | Network history... | graph and events of the last days, to understand what happened to the connection (from 1.9.0, see below) |
 | AI assistant... | turns on and sets up the assistant that explains the diagnostics and writes support requests (see below) |
 | Event log | *Record network events*, *Learn the usual quality of networks*, *Notify when the network is worse than usual* (all on by default) and *Open the log* (see below) |
@@ -70,7 +71,7 @@ On Windows 11 the icon may end up under the **^** arrow: drag it onto the taskba
 ### Welcome tour and help
 *From version 1.10.0.* On first start a 4-page tour appears: the widget, the right-click menu, *The Internet is down?* (diagnostics) and *What happened?* (the history, with a button to turn on ping every 60 seconds, only if you press it). Move with **Next** / **Back** or the arrow keys, **Skip** or Esc closes it; it appears only once and can be reopened from **Welcome tour...** in the menu.
 
-In the Network diagnostics, Network history, Speed test and AI assistant windows the **?** button (or the **F1** key) opens the section of this guide about that window.
+In the Network diagnostics, Network history, Network devices, Speed test and AI assistant windows the **?** button (or the **F1** key) opens the section of this guide about that window.
 
 ## Speed test
 **Speed test...** in the menu opens a window that measures the Internet connection (ADSL, fiber, 4G...). The test starts only when you press **Start** and takes about 20 seconds; **Stop** stops it.
@@ -202,6 +203,46 @@ From the **Event log** menu:
 - **Notify when the network is worse than usual** turns off only the notification: data is still saved and anomalies stay in the log.
 
 The file is `%APPDATA%\CorbolIp\quality.log` and keeps the last 30 days.
+
+## Network devices
+*From version 1.16.0.* **Network devices...** in the menu opens the list of devices connected to the PC's local network: other PCs, printers, NAS, phones, TVs, smart plugs. The scan starts when the window opens and takes a few seconds; the list fills in as devices answer. **Scan** runs it again, **Stop** stops it.
+
+| Column | What it shows |
+|---|---|
+| **Name** | the name you gave it (see below), otherwise the device's network name (from the router's DNS or NetBIOS) |
+| **IP** | the address on the local network |
+| **Type** | what it probably is, with an icon: router, this PC, Windows PC, computer or server, printer, NAS, phone or tablet, TV and media, smart home, camera, VoIP phone, game console, virtual machine, network device, device with a web page |
+| **Manufacturer** | the brand, from the first characters of the MAC (a built-in table of the most common brands: empty if it is not there); *random MAC* for phones and PCs that use a random address for privacy on Wi-Fi |
+| **MAC** | the physical address |
+| **Reply** | the ping reply time; *no ping* if the device does not answer (firewall) and was found another way |
+| **Services** | what it offers, among a few fixed ports: *shares* (Windows shared folders), *Remote Desktop*, *SSH*, *web*, *printing* |
+
+The router and this PC are in bold. Click a header to sort by that column; hover over a row to read the full name, where it comes from and when the device was first seen.
+
+### Right-click
+- **Open shared folders**: opens `\\PCNAME` in File Explorer (also with double-click or Enter);
+- **Remote Desktop**, **Open the web page** (for example the setup page of a printer or the router), **Continuous ping** (in a command prompt window);
+- **Open in CorbolFile**: the shared folders in the CorbolFile file manager, if it is installed;
+- **Name it...**: your own name, for example *Office printer* or *Anna's phone*; empty brings back the network name;
+- **Forget this device**: it will show as new at the next scan;
+- **Copy IP** (also Ctrl+C), **Copy MAC**, **Copy name**, **Copy row**.
+
+**Copy all** copies the list as a table (tab-separated columns): paste it as it is into Excel or CorbolCalc.
+
+### New devices
+CorbolIp remembers the devices of each network: the network is recognized by its router, a device by its MAC (if its IP address changes it is still the same device). The first scan of a network only stores them; from the second one, devices **never seen before are highlighted in yellow** and recorded in the Network history. Phones that often change their random MAC may show as new more than once.
+
+With **Tell me about new devices** (top right, off by default), while CorbolIp is open it runs a light scan every 15 minutes (without checking services) and shows a notification when a new device appears; clicking it opens the window.
+
+### With the AI assistant
+When the assistant is on, **Ask the assistant...** appears: it opens a window with the current list, the **Who is on the network?** button (groups the devices, points out new or unknown ones and how to find out what they are) and the box for questions, for example *what is the .5 device?*. With anonymization on, MAC addresses, the PC name and the names you gave become placeholders; *What is sent* shows the exact text.
+
+### Good to know
+- The scan only tries the network of the PC's adapter (at most 254 addresses: larger networks are narrowed to the ones around the PC), never VPN or other networks.
+- **In a company domain or with the VPN on** the scan does not start by itself: the window says so and waits for you to press *Scan*. On an office network ask IT first: these activities are often monitored. The new-device notification does not run there either.
+- What it does: a ping to each address, reading the Windows ARP table, a name request (DNS and NetBIOS) and a connection attempt to 7 ports per device (445, 3389, 22, 80, 443, 9100, 631). Nothing leaves the local network and no online service is used.
+- The type is a guess: a device that answers nothing stays *Unknown*.
+- The file of known devices is `%APPDATA%\CorbolIp\devices.txt`; a device not seen for a year is forgotten (unless you gave it a name).
 
 ## The taskbar
 If you pinned CorbolIp from the Start menu, right-clicking its icon shows (only while it is running):

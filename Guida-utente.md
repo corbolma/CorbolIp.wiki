@@ -51,6 +51,7 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 | Copia tutto | copia negli appunti tutti i dati, MAC compresi |
 | Test velocità... | apre la finestra del test di velocità della linea (vedi sotto) |
 | Diagnosi rete... | controlla la connessione e spiega dov'è il problema (vedi sotto) |
+| Dispositivi in rete... | chi c'è sulla rete locale: PC, stampanti, telefoni, TV... (dalla 1.16.0, vedi sotto) |
 | Storico rete... | grafico ed eventi degli ultimi giorni, per capire cosa è successo alla connessione (dalla 1.9.0, vedi sotto) |
 | Assistente AI... | attiva e configura l'assistente che spiega la diagnosi e scrive le segnalazioni (vedi sotto) |
 | Registro eventi | *Registra gli eventi di rete*, *Impara la qualità normale delle reti*, *Avvisa se la rete è peggio del solito* (tutti accesi di default) e *Apri il registro* (vedi sotto) |
@@ -70,7 +71,7 @@ Su Windows 11 l'icona può finire sotto la freccia **^**: trascinala sulla barra
 ### Presentazione e guida
 *Dalla versione 1.10.0.* Al primo avvio compare una presentazione in 4 schede: il widget, il menu col tasto destro, *Internet non va?* (la diagnosi) e *Cosa è successo?* (lo storico, con un pulsante per accendere il ping ogni 60 secondi, solo se lo premi). Si scorre con **Avanti** / **Indietro** o con le frecce, **Salta** o Esc la chiudono; compare una volta sola e si riapre da **Benvenuto...** nel menu.
 
-Nelle finestre Diagnosi rete, Storico rete, Test velocità e Assistente AI il pulsante **?** (o il tasto **F1**) apre la sezione di questa guida che parla di quella finestra.
+Nelle finestre Diagnosi rete, Storico rete, Dispositivi in rete, Test velocità e Assistente AI il pulsante **?** (o il tasto **F1**) apre la sezione di questa guida che parla di quella finestra.
 
 ## Test velocità
 Dal menu **Test velocità...** si apre una finestra che misura la connessione a Internet (ADSL, fibra, 4G...). Il test parte solo quando premi **Avvia** e dura circa 20 secondi; **Interrompi** lo ferma.
@@ -202,6 +203,46 @@ Dal menu **Registro eventi**:
 - **Avvisa se la rete è peggio del solito** spegne solo la notifica: i dati si salvano e le anomalie restano nel registro.
 
 Il file è `%APPDATA%\CorbolIp\quality.log` e tiene gli ultimi 30 giorni.
+
+## Dispositivi in rete
+*Dalla versione 1.16.0.* Dal menu **Dispositivi in rete...** si apre l'elenco dei dispositivi collegati alla rete locale del PC: altri PC, stampanti, NAS, telefoni, TV, prese smart. La scansione parte all'apertura e dura pochi secondi; l'elenco si riempie man mano. **Scansiona** la rifà, **Ferma** la interrompe.
+
+| Colonna | Cosa mostra |
+|---|---|
+| **Nome** | il nome che hai dato tu (vedi sotto), altrimenti il nome di rete del dispositivo (dal DNS del router o da NetBIOS) |
+| **IP** | l'indirizzo nella rete locale |
+| **Tipo** | cosa è probabilmente, con un'icona: router, questo PC, PC Windows, computer o server, stampante, NAS, telefono o tablet, TV e multimedia, domotica, telecamera, telefono VoIP, console, macchina virtuale, apparato di rete, dispositivo con pagina web |
+| **Produttore** | la marca, dai primi caratteri del MAC (una tabella interna con le marche più comuni: vuoto se non c'è); *MAC casuale* per telefoni e PC che usano un indirizzo casuale per la privacy sul Wi-Fi |
+| **MAC** | l'indirizzo fisico |
+| **Risposta** | il tempo di risposta al ping; *niente ping* se il dispositivo non risponde (firewall) ed è stato trovato in un altro modo |
+| **Servizi** | cosa offre, tra poche porte fisse: *condivisioni* (cartelle condivise di Windows), *Desktop remoto*, *SSH*, *web*, *stampa* |
+
+Il router e questo PC sono in grassetto. Un clic sull'intestazione ordina le colonne; passando il mouse su una riga si leggono il nome completo, da dove viene e quando il dispositivo è stato visto la prima volta.
+
+### Il tasto destro
+- **Apri le cartelle condivise**: apre `\\NOMEPC` in Esplora file (anche con doppio clic o Invio);
+- **Desktop remoto**, **Apri la pagina web** (per esempio la pagina di configurazione di una stampante o del router), **Ping continuo** (in una finestra del prompt);
+- **Apri in CorbolFile**: le cartelle condivise nel file manager CorbolFile, se è installato;
+- **Dai un nome...**: un nome tuo, ad esempio *Stampante ufficio* o *Telefono di Anna*; vuoto torna il nome di rete;
+- **Dimentica questo dispositivo**: alla prossima scansione risulterà nuovo;
+- **Copia IP** (anche Ctrl+C), **Copia MAC**, **Copia nome**, **Copia riga**.
+
+**Copia tutto** copia l'elenco come tabella (colonne separate da tabulazioni): si incolla così com'è in Excel o in CorbolCalc.
+
+### Dispositivi nuovi
+CorbolIp ricorda i dispositivi di ogni rete: la rete si riconosce dal router, il dispositivo dal MAC (se cambia indirizzo IP resta lo stesso). Alla prima scansione di una rete li memorizza e basta; dalla seconda, quelli **mai visti prima sono evidenziati in giallo** e finiscono nello Storico rete. I telefoni che cambiano spesso il MAC casuale possono risultare nuovi più di una volta.
+
+Con **Avvisami dei dispositivi nuovi** (in alto a destra, spento di default), mentre CorbolIp è aperta fa una scansione leggera ogni 15 minuti (senza controllare i servizi) e mostra una notifica quando compare un dispositivo nuovo; cliccandola si apre la finestra.
+
+### Con l'assistente AI
+Se l'assistente è attivo compare **Chiedi all'assistente...**: apre una finestra con l'elenco di quel momento, il pulsante **Chi c'è in rete?** (raggruppa i dispositivi, indica i nuovi o sconosciuti e come capire cosa sono) e la casella per le domande, ad esempio *cos'è il dispositivo .5?*. Con l'anonimizzazione attiva i MAC, il nome del PC e i nomi che hai dato diventano segnaposti; *Cosa viene inviato* mostra il testo esatto.
+
+### Da sapere
+- La scansione prova solo la rete della scheda del PC (al massimo 254 indirizzi: le reti più grandi sono ristrette a quelli attorno al PC), mai le reti VPN o altre reti.
+- **In un dominio aziendale o con la VPN attiva** la scansione non parte da sola: la finestra lo segnala e aspetta che premi *Scansiona*. Sulla rete dell'ufficio chiedi prima all'IT: spesso queste attività sono controllate. Anche l'avviso dei dispositivi nuovi lì non parte.
+- Cosa fa: un ping a ogni indirizzo, la lettura della tabella ARP di Windows, una richiesta del nome (DNS e NetBIOS) e un tentativo di connessione a 7 porte per dispositivo (445, 3389, 22, 80, 443, 9100, 631). Niente esce dalla rete locale e nessun servizio online viene usato.
+- Il tipo è una stima: un dispositivo che non risponde a niente resta *Sconosciuto*.
+- Il file dei dispositivi già visti è `%APPDATA%\CorbolIp\devices.txt`; chi non si vede da un anno viene dimenticato (se non gli hai dato un nome).
 
 ## La barra delle applicazioni
 Se hai fissato CorbolIp dal menu Start, il tasto destro sulla sua icona mostra (solo mentre è in esecuzione):

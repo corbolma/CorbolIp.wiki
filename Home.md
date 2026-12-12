@@ -18,6 +18,7 @@
 - assistente AI (opzionale): spiega la diagnosi e scrive la segnalazione, anche con un modello locale sul PC
 - registro degli eventi di rete (cadute, cambi di rete, VPN) degli ultimi 30 giorni
 - storico della rete: impara i valori normali di ogni rete, avvisa quando va peggio del solito e aiuta a capire cosa è successo a una certa ora (dalla 1.9.0)
+- dispositivi in rete: chi c'è sulla rete locale (PC, stampanti, telefoni, TV), con i dispositivi nuovi evidenziati e un avviso facoltativo (dalla 1.16.0)
 - controllo degli aggiornamenti da GitHub (opzionale)
 
 Interfaccia in **italiano e inglese**; altre lingue si aggiungono con un file di testo.
